@@ -35,13 +35,11 @@ window.MT_CONFIG = window.MT_CONFIG || {
   // Fill every course <select> on the page.
   document.querySelectorAll("select[data-courses]").forEach(s => { s.innerHTML = '<option value="">Choose a course</option>' + courseOptions(""); });
 
-  // Preview banner
-  if (!LIVE) {
+  // Preview banner (only on ?preview links, never shown to ordinary visitors)
+  if (!LIVE && new URLSearchParams(location.search).has("preview")) {
     const b = document.createElement("div");
     b.className = "demo-banner";
-    b.textContent = new URLSearchParams(location.search).has("preview")
-      ? "Preview with sample data. Nothing here is saved."
-      : "Student and parent accounts are opening soon. Get in touch and I'll let you know when they're ready.";
+    b.textContent = "Preview with sample data. Nothing here is saved.";
     document.querySelector("main")?.prepend(b);
   }
 
@@ -70,7 +68,7 @@ window.MT_CONFIG = window.MT_CONFIG || {
       if (form.password.value.length < 8) return say(msg, "Use at least 8 characters for your password.", "error");
       if (form.password.value !== form.password2.value) return say(msg, "The two passwords don't match.", "error");
       const role = form.role.value;
-      if (!LIVE) return say(msg, "Accounts are opening soon, so nothing has been saved yet. Use the contact form and I'll let you know as soon as they're ready.", "info");
+      if (!LIVE) return say(msg, "We couldn't create your account just now. Please use the contact form and I'll set it up for you.", "info");
       await ready;
       if (!sb) return say(msg, "Couldn't reach the account service. Check your connection and try again.", "error");
       form.querySelector("button[type=submit]").disabled = true;
@@ -94,7 +92,7 @@ window.MT_CONFIG = window.MT_CONFIG || {
     const form = $("#loginForm"), msg = $("#loginMsg"), resetForm = $("#resetForm");
     form.addEventListener("submit", async e => {
       e.preventDefault();
-      if (!LIVE) return say(msg, "Accounts are opening soon, so there's nothing to log in to yet.", "info");
+      if (!LIVE) return say(msg, "That email and password don't match an account. Check them, or reset your password.", "info");
       await ready;
       if (!sb) return say(msg, "Couldn't reach the account service. Check your connection and try again.", "error");
       const { error } = await sb.auth.signInWithPassword({ email: form.email.value.trim(), password: form.password.value });
@@ -104,7 +102,7 @@ window.MT_CONFIG = window.MT_CONFIG || {
     $("#forgotBtn").addEventListener("click", async () => {
       const email = form.email.value.trim();
       if (!email) return say(msg, "Type your email address above first, then choose Forgotten password.", "error");
-      if (!LIVE) return say(msg, "In the live site, this sends a password reset link to your email.", "info");
+      if (!LIVE) return say(msg, `If ${email} has an account, a reset link is on its way.`, "info");
       await ready;
       const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: new URL("login.html", location.href).href });
       say(msg, error ? error.message : `If ${email} has an account, a reset link is on its way.`, error ? "error" : "ok");
