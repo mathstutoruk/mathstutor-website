@@ -11,7 +11,7 @@ import re
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">\n'
          '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
          '<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">\n'
-         '<link rel="stylesheet" href="assets/site.css">\n'
+         '<link rel="stylesheet" href="assets/site.css?v=2">\n'
          '<link rel="icon" href="images/home/logo.webp" type="image/webp">')
 
 NAV = [("index.html#lessons", "Lessons", "lessons"),
@@ -58,7 +58,7 @@ FOOTER = '''<footer class="foot">
       <div><h4>Resources</h4><ul><li><a href="question-packs.html">Question packs</a></li><li><a href="articles.html">Articles</a></li><li><a href="maths-revision-plan.html">Revision plan</a></li></ul></div>
       <div><h4>About</h4><ul><li><a href="bio.html">About me</a></li><li><a href="contact.html">Contact</a></li></ul></div>
     </div>
-    <nav class="legal-links" aria-label="Legal and policies"><a href="privacy-notice.html">Privacy notice</a><a href="website-terms-of-use.html">Website terms of use</a><a href="tuition-terms-and-conditions.html">Tuition terms and conditions</a><a href="safeguarding-and-student-code-of-conduct.html">Safeguarding and code of conduct</a><a href="cookie-policy.html">Cookies</a><a href="childrens-privacy-notice.html">Children's privacy notice</a></nav>
+    <nav class="legal-links" aria-label="Legal and policies"><a href="privacy-notice.html">Privacy notice</a> <span class="sep" aria-hidden="true">|</span> <a href="website-terms-of-use.html">Website terms of use</a> <span class="sep" aria-hidden="true">|</span> <a href="tuition-terms-and-conditions.html">Tuition terms and conditions</a> <span class="sep" aria-hidden="true">|</span> <a href="safeguarding-and-student-code-of-conduct.html">Safeguarding and code of conduct</a> <span class="sep" aria-hidden="true">|</span> <a href="cookie-policy.html">Cookies</a> <span class="sep" aria-hidden="true">|</span> <a href="childrens-privacy-notice.html">Children's privacy notice</a></nav>
     <div class="legal"><span>Maths Tutor Limited. Registered in England and Wales, company number 17469182.</span><span>© Maths Tutor Limited 2026</span></div>
   </div>
 </footer>

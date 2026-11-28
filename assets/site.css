@@ -503,9 +503,10 @@ input[type=range]{width:100%;accent-color:var(--navy);height:28px}
 }
 
 /* footer legal links */
-.legal-links{margin-top:48px;display:flex;flex-wrap:wrap;gap:8px}
-.legal-links a{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border:1px solid rgba(255,255,255,.2);border-radius:999px;font-size:13px;font-weight:600;color:#d6deee}
-.legal-links a:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.4);color:#fff}
+.legal-links{margin-top:48px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 0;font-size:14px;line-height:1.5}
+.legal-links a{color:#d6deee;font-weight:600}
+.legal-links a:hover{color:#fff;text-decoration:underline}
+.legal-links .sep{color:rgba(255,255,255,.35);margin:0 12px}
 .legal-links+.legal{margin-top:22px}
 
 /* policy pages */
