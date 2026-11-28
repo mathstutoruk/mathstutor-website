@@ -36,7 +36,7 @@ REGISTER = '''<main id="mainContent" class="acct">
           <div class="form-group"><label for="password">Password <span>(8+ characters)</span></label><input id="password" name="password" type="password" autocomplete="new-password" minlength="8" required></div>
           <div class="form-group"><label for="password2">Confirm password</label><input id="password2" name="password2" type="password" autocomplete="new-password" minlength="8" required></div>
         </div>
-        <label class="check"><input type="checkbox" name="agree" required><span>I agree to my details being used to run this account.</span></label>
+        <label class="check"><input type="checkbox" name="agree" required><span>I agree to the <a href="website-terms-of-use.html">website terms of use</a> and to my details being used to run this account, as set out in the <a href="privacy-notice.html">privacy notice</a>.</span></label>
         <p id="registerMsg" class="msg" role="alert" hidden></p>
         <button type="submit" class="submit-btn">Create account</button>
         <p class="form-note">Already have an account? <a href="login.html">Log in</a></p>

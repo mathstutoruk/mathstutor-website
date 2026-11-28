@@ -501,3 +501,32 @@ input[type=range]{width:100%;accent-color:var(--navy);height:28px}
   .inline-form{flex-direction:column}
   .inline-form .btn{width:100%}
 }
+
+/* footer legal links */
+.legal-links{margin-top:48px;display:flex;flex-wrap:wrap;gap:8px}
+.legal-links a{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border:1px solid rgba(255,255,255,.2);border-radius:999px;font-size:13px;font-weight:600;color:#d6deee}
+.legal-links a:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.4);color:#fff}
+.legal-links+.legal{margin-top:22px}
+
+/* policy pages */
+.page .policy-hero .breadcrumb li[aria-current]{color:var(--navy)}
+.page .policy-hero .policy-meta{margin-top:10px;font-size:14px;font-weight:600;color:var(--muted)}
+.page .policy-main{padding:48px 0 96px}
+.page .policy-grid{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:56px;align-items:start}
+.page .policy-body{max-width:46em;font-size:17px;line-height:1.7}
+.page .policy-body h2{font-size:clamp(21px,2.2vw,25px);font-weight:800;color:var(--navy);margin:40px 0 12px;scroll-margin-top:90px}
+.page .policy-body>h2:first-child{margin-top:0}
+.page .policy-body p{margin:0 0 14px}
+.page .policy-body ul{margin:0 0 16px;padding-left:22px;display:grid;gap:8px}
+.page .policy-body a{color:var(--navy2);font-weight:600}
+.page .policy-callout{background:var(--sky);border-left:4px solid var(--gold);border-radius:12px;padding:18px 22px 6px;margin:0 0 32px}
+.page .policy-nav{position:sticky;top:100px;border:1px solid var(--line);border-radius:18px;padding:22px;background:#fff}
+.page .policy-nav h2{font-size:14px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:0 0 12px}
+.page .policy-nav ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.page .policy-nav a{display:block;padding:9px 12px;border-radius:10px;color:var(--navy);font-weight:600;font-size:15px;text-decoration:none}
+.page .policy-nav a:hover{background:var(--sky)}
+.page .policy-nav a[aria-current]{background:var(--navy);color:#fff}
+@media(max-width:900px){
+  .page .policy-grid{grid-template-columns:1fr;gap:40px}
+  .page .policy-nav{position:static}
+}
