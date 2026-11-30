@@ -531,3 +531,8 @@ input[type=range]{width:100%;accent-color:var(--navy);height:28px}
   .page .policy-grid{grid-template-columns:1fr;gap:40px}
   .page .policy-nav{position:static}
 }
+/* Hero tags sit below the photo, never over the face */
+.portrait{margin-bottom:120px}
+.c1{left:-30px;top:auto;bottom:-58px}
+.c2{right:-24px;top:auto;bottom:-122px}
+@media(max-width:600px){.portrait{margin-bottom:140px}.c1{left:-14px;bottom:-66px}.c2{right:-12px;bottom:-128px}}
