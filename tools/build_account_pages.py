@@ -11,10 +11,10 @@ REGISTER = '''<main id="mainContent" class="acct">
   <div class="wrap acct-grid">
     <section class="acct-intro">
       <h1>Create your account</h1>
-      <p>Students get their course's question packs in one place. Parents can link to their child's account and see the same packs.</p>
+      <p>Students get their homework, assignments, past papers and more in one place. Parents can link to their child's account and follow along.</p>
       <ul class="ticks" style="grid-template-columns:1fr">
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Free to join</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Question packs and worked answers for your exam board</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Homework, assignments and past papers for your exam board</li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Parents can follow along from their own login</li>
       </ul>
     </section>
@@ -50,7 +50,7 @@ LOGIN = '''<main id="mainContent" class="acct">
   <div class="wrap acct-narrow">
     <div class="auth-card">
       <h1>Log in</h1>
-      <p class="acct-sub">Welcome back. Log in to see your question packs.</p>
+      <p class="acct-sub">Welcome back. Log in to your portal for homework, assignments, past papers and more.</p>
       <form id="loginForm">
         <div class="form-group"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required></div>
         <div class="form-group"><label for="password">Password</label><input id="password" name="password" type="password" autocomplete="current-password" required></div>
@@ -129,7 +129,7 @@ ACCOUNT = '''<main id="mainContent" class="acct">
 </main>'''
 
 for name, title, desc, main in [
-    ("register.html", "Create an account | mathstutor.co.uk", "Create a free student or parent account to see question packs and worked answers for your exam board.", REGISTER),
+    ("register.html", "Create an account | mathstutor.co.uk", "Create a free student or parent account for homework, assignments and past papers for your exam board.", REGISTER),
     ("login.html", "Log in | mathstutor.co.uk", "Log in to your mathstutor.co.uk student or parent account.", LOGIN),
     ("account.html", "My account | mathstutor.co.uk", "Your mathstutor.co.uk account.", ACCOUNT),
 ]:
