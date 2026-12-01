@@ -421,7 +421,7 @@ function renderCard(){const s=cur,open=$('card').classList.contains('open');
  <div class="lab"><label for="sl">${s.sl.label}</label><i id="slv">${s.sl.fmt(s.sl.val)}</i></div>
  <input id="sl" type="range" min="${s.sl.min}" max="${s.sl.max}" step="${s.sl.step}" value="${s.sl.val}"></div>
  <button class="rm" id="rm" aria-expanded="${open}">${open?'Hide the explanation ▼':'Read how it works ▲'}</button>
- <div class="body"><div class="fx">${s.fx}</div><p>${s.desc}</p><dl id="rd"></dl><a class="more" href="/contact.html">Learn maths like this · Get in touch</a></div>`;
+ <div class="body"><div class="fx">${s.fx}</div><p>${s.desc}</p><dl id="rd"></dl></div>`;
  const sl=$('sl');pct(sl);
  sl.oninput=()=>{s.sl.val=+sl.value;s.sl.auto=false;pct(sl);$('slv').textContent=s.sl.fmt(s.sl.val);s.onSlide&&s.onSlide()};
  $('card').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{s.chips.val=b.dataset.o;$('card').querySelectorAll('.opt').forEach(x=>x.classList.toggle('on',x===b));s.onChip&&s.onChip(s.chips.val)});
