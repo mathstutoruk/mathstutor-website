@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Interactive Maths (test v2) | mathstutor.co.uk</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Try maths for yourself: touch-interactive GCSE, A-level and Further Maths visuals from mathstutor.co.uk.">
+<link rel="icon" href="/images/home/logo.webp" type="image/webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css?v=3">
+<style>
+/* Same brand as mathstutor.co.uk: site header, navy + gold, Plus Jakarta Sans.
+   The theatre below the header is the deep-navy, gold-glow look used for the reels. */
+:root{--bgd:#071637;--tx:#eaf1ff;--mu:rgba(234,241,255,.66);--ln:rgba(234,241,255,.16);--gd:#f0cd62;--gd2:#d4a72c;--cd:rgba(8,22,58,.72);--sky3:#8fb4ff}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body.portal{background:var(--bgd);color:var(--tx);overflow:hidden;-webkit-font-smoothing:antialiased}
+body.portal .head .brand{padding-left:64px;min-height:48px}
+body.portal .head .brand img{top:0;width:52px;height:52px;border-width:2px}
+body.portal .head-row{height:72px}
+canvas#cv{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
+.bar{position:fixed;left:0;right:0;top:72px;z-index:3;display:flex;align-items:center;gap:8px;padding:8px max(4vw,14px) 4px}
+#filters{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1}
+#filters::-webkit-scrollbar,.strip::-webkit-scrollbar{display:none}
+.lv{flex:none;height:38px;padding:0 15px;border-radius:19px;border:1px solid transparent;background:none;color:var(--mu);font:700 12px var(--f);letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.lv.on{border-color:var(--gd);color:var(--gd);background:rgba(240,205,98,.1)}
+.ib{flex:none;width:42px;height:42px;border-radius:50%;border:1px solid var(--ln);background:rgba(255,255,255,.05);color:var(--tx);display:grid;place-items:center;cursor:pointer}
+.ib.on{border-color:var(--gd);color:var(--gd)}
+.ib svg{width:15px;height:15px;fill:currentColor}
+.ib:focus-visible,.lv:focus-visible,.tile:focus-visible,.opt:focus-visible,.more:focus-visible,input:focus-visible{outline:2px solid var(--gd);outline-offset:2px}
+#card{position:fixed;z-index:4;left:0;right:0;bottom:0;max-height:78vh;overflow-y:auto;background:var(--cd);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--ln);border-bottom:0;border-radius:20px 20px 0 0;padding:0 16px calc(12px + env(safe-area-inset-bottom));scrollbar-width:thin;transition:max-height .3s}
+.grab{display:flex;justify-content:center;padding:9px 0 4px;cursor:grab;touch-action:none}
+.grab span{width:42px;height:5px;border-radius:3px;background:rgba(234,241,255,.35)}
+.top{display:flex;align-items:center;gap:8px;touch-action:none}
+.tt{flex:1}
+.nx{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--ln);background:none;color:var(--tx);font:700 18px var(--f);cursor:pointer}
+.ctl .opts{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.ctl .opts::-webkit-scrollbar{display:none}
+.ctl .opt{flex:none}
+.rm{display:block;width:100%;margin:8px 0 2px;padding:8px;border:0;background:none;color:var(--gd);font:700 13px var(--f);cursor:pointer}
+.body{display:none;padding-top:4px}
+#card.open .body{display:block}
+.kick{font:700 12px var(--f);letter-spacing:.1em;text-transform:uppercase;color:var(--gd)}
+#card h1{font:800 clamp(21px,3.4vw,32px)/1.15 var(--f);letter-spacing:-.02em;color:#fff;margin:2px 0 0;text-wrap:balance}
+.fx{font:italic 19px/1.4 Georgia,"Times New Roman",serif;color:var(--gd);margin-bottom:10px}
+.fx sub,.fx sup{font-size:.7em}
+#card p{margin:0 0 12px;color:rgba(234,241,255,.86);font-size:15.5px;line-height:1.6}
+.lab{display:flex;justify-content:space-between;font:700 11.5px var(--f);letter-spacing:.08em;text-transform:uppercase;color:var(--mu);margin:8px 0 5px}
+.lab i{font-style:normal;color:var(--gd)}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opt{min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--ln);background:none;color:var(--tx);font:600 14px var(--f);cursor:pointer}
+.opt.on{border-color:var(--gd);color:var(--gd);background:rgba(240,205,98,.1)}
+input[type=range]{width:100%;height:32px;-webkit-appearance:none;appearance:none;background:none;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(90deg,var(--gd) var(--p,50%),rgba(234,241,255,.7) var(--p,50%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-9px;border-radius:50%;background:#fff;border:3px solid var(--gd2)}
+input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:rgba(234,241,255,.7)}
+input[type=range]::-moz-range-progress{height:4px;background:var(--gd)}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid var(--gd2)}
+dl{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;margin:14px 0 0;font:500 13px var(--f)}
+dt{color:var(--mu)}dd{margin:0;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.more{display:flex;justify-content:center;margin-top:16px;min-height:46px;align-items:center;border-radius:12px;background:var(--gd2);color:var(--bgd);text-decoration:none;font:700 15px var(--f)}
+.strip{position:fixed;z-index:3;left:0;right:0;bottom:0;display:flex;gap:8px;padding:10px 12px calc(14px + env(safe-area-inset-bottom));overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.tile{flex:none;scroll-snap-align:start;width:152px;text-align:left;padding:8px 12px;border-radius:12px;border:1px solid var(--ln);background:rgba(11,31,75,.88);color:var(--tx);cursor:pointer;font-family:var(--f)}
+.tile small{display:block;font:700 10.5px var(--f);letter-spacing:.08em;text-transform:uppercase;color:var(--gd);white-space:nowrap}
+.tile span{font:600 14px var(--f);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.tile.on{border-color:var(--gd)}
+.hint{position:fixed;z-index:1;left:max(4vw,14px);right:max(4vw,14px);text-align:right;bottom:200px;font:600 12px var(--f);color:rgba(240,205,98,.8);pointer-events:none}
+@media(max-width:899px){.strip{display:none}}
+@media(min-width:900px){
+ #card{left:max(3vw,14px);right:auto;bottom:96px;top:136px;width:370px;max-height:none;border-radius:18px;border-bottom:1px solid var(--ln);padding-bottom:16px}
+ #card .body{display:block}.grab,.rm{display:none}
+ #card p{font-size:15.5px}
+ .tile{width:180px}
+ .hint{bottom:100px!important;left:auto}
+}
+</style>
+</head>
+<body class="portal">
+<header class="head scrolled">
+  <div class="wrap head-row">
+    <a class="brand" href="/index.html" aria-label="mathstutor home"><img src="/images/home/logo.webp" alt="" width="64" height="64"><span class="word">maths<b>tutor</b></span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="/index.html#lessons">Lessons</a>
+      <a href="/living-maths/" aria-current="page">Interactive maths</a>
+      <a href="/group-classes.html">Group classes</a>
+      <a href="/question-packs.html">Question packs</a>
+      <a href="/articles.html">Articles</a>
+      <a href="/bio.html">About</a><a href="/login.html">Log in</a>
+      <a class="btn btn-gold" href="/contact.html">Get in touch</a>
+    </nav>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mnav"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg></button>
+  </div>
+  <nav class="wrap mnav" id="mnav" aria-label="Mobile">
+    <a href="/index.html#lessons">Lessons</a><a href="/living-maths/" aria-current="page">Interactive maths</a><a href="/group-classes.html">Group classes</a><a href="/question-packs.html">Question packs</a><a href="/articles.html">Articles</a><a href="/bio.html">About</a><a href="/login.html">Log in</a>
+    <a class="btn btn-gold" href="/contact.html">Get in touch</a>
+  </nav>
+</header>
+<canvas id="cv" aria-label="Animated maths visual"></canvas>
+<div class="bar"><nav id="filters" aria-label="Filter by level"></nav>
+ <button class="ib" id="tour" title="Tour all scenes" aria-label="Tour all scenes"><svg viewBox="0 0 16 16"><path d="M2 3h9v2H2zm0 4h12v2H2zm0 4h7v2H2z"/></svg></button>
+ <button class="ib" id="play" title="Pause" aria-label="Pause animation"></button>
+</div>
+<div class="hint" id="hint">drag to turn</div>
+<section id="card" aria-live="polite"></section>
+<div class="strip" id="strip" aria-label="Scenes"></div>
+
+<script>
+{
+const cv=document.getElementById('cv'),g=cv.getContext('2d');
+const $=id=>document.getElementById(id);
+const GOLD='#ffd45e',CYAN='#5fe3ff',ROSE='#ff8fb0',CREAM='#eaf1ff';
+const TAU=Math.PI*2;
+const rgba=(h,a)=>{const n=parseInt(h.slice(1),16);return `rgba(${n>>16},${n>>8&255},${n&255},${a})`};
+const ease=x=>x<=0?0:x>=1?1:x*x*(3-2*x);
+let W=0,H=0,dpr=1,playing=true,tour=false,tourT=0,T=0;
+const view={yaw:.7,pitch:.32,idle:0,zoom:1,px:0,py:0};
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const wrap=a=>{while(a>Math.PI)a-=TAU;while(a<=-Math.PI)a+=TAU;return a};
+
+/* ---------- 3D helpers ---------- */
+function P3(p,S){
+ const cy=Math.cos(view.yaw),sy=Math.sin(view.yaw),cp=Math.cos(view.pitch),sp=Math.sin(view.pitch);
+ const x=p[0]*cy+p[2]*sy,z=-p[0]*sy+p[2]*cy,y=p[1];
+ const y2=y*cp-z*sp,z2=y*sp+z*cp,f=6/(6+z2);
+ return [S.cx+x*S.sc*f,S.cy-y2*S.sc*f,z2];
+}
+function path3(pts,S,col,w,close){
+ if(pts.length<2)return;g.beginPath();
+ pts.forEach((p,i)=>{const q=P3(p,S);i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1])});
+ if(close)g.closePath();g.strokeStyle=col;g.lineWidth=w;g.stroke();
+}
+function glow(fn,col,blur){g.save();g.globalCompositeOperation='lighter';g.globalAlpha=.5;g.shadowColor=col;g.shadowBlur=blur*2.4;fn();g.restore();g.save();g.shadowColor=col;g.shadowBlur=blur*.8;fn();g.restore()}
+function dot(x,y,r,col){g.beginPath();g.arc(x,y,r,0,TAU);g.fillStyle=col;g.fill()}
+function arrow3(a,b,S,col,w){
+ const A=P3(a,S),B=P3(b,S);g.beginPath();g.moveTo(A[0],A[1]);g.lineTo(B[0],B[1]);g.strokeStyle=col;g.lineWidth=w;g.stroke();
+ const an=Math.atan2(B[1]-A[1],B[0]-A[0]),L=9;g.beginPath();g.moveTo(B[0],B[1]);
+ g.lineTo(B[0]-L*Math.cos(an-.4),B[1]-L*Math.sin(an-.4));g.lineTo(B[0]-L*Math.cos(an+.4),B[1]-L*Math.sin(an+.4));g.closePath();g.fillStyle=col;g.fill();
+}
+function label(t,x,y,col,al){g.font='600 12px "Plus Jakarta Sans",sans-serif';g.fillStyle=col;g.textAlign=al||'left';g.fillText(t,x,y)}
+const f3=v=>(Math.abs(v)<5e-4?0:v).toFixed(3);
+
+/* ---------- scenes ---------- */
+const SC=[];
+
+/* 1 - Sine machine (GCSE) */
+SC.push({key:'sine',lvl:'GCSE',topic:'Trigonometry',title:'The sine machine',
+ fx:'sin θ = y / r &nbsp;·&nbsp; cos θ = x / r',
+ desc:'A point runs round a circle of radius 1. Its height is sin θ and its sideways distance is cos θ. Unroll the height against the angle and you get the sine wave. Drop the shadow downwards and you get cosine: the same wave, a quarter turn behind.',
+ chips:{label:'Show',items:['Sine','Cosine','Both'],val:'Both'},
+ sl:{label:'Speed',min:.1,max:2,step:.05,val:.7,fmt:v=>v.toFixed(2)+' rad/s'},
+ th:0,hold:0,hint:'drag the point or the wave',
+ enter(){this.th=0},
+ grab(x,y){const q=this.geo;if(!q)return null;if(Math.hypot(x-q.cx,y-q.cy)<q.r*1.7)return'c';if(x>q.gx&&Math.abs(y-q.cy)<q.r*1.5)return'w';if(y>q.gy&&Math.abs(x-q.cx)<q.r*1.5)return'v';return null},
+ drag(x,y,S,h){const q=this.geo;let t=h==='c'?Math.atan2(q.cy-y,x-q.cx):h==='w'?(x-q.gx)/q.gw*TAU:(y-q.gy)/q.gh*TAU;this.th=((t%TAU)+TAU)%TAU;this.hold=1.5},
+ draw(S,dt){
+  if(this.hold>0)this.hold-=dt;else if(playing)this.th=(this.th+dt*this.sl.val)%TAU;
+  const th=this.th,m=this.chips.val,sin=m!=='Cosine',cos=m!=='Sine';
+  const r=Math.min(S.h*(cos?.2:.3),S.w*.21),cx=S.x+r*1.4+6,cy=S.y+(cos?r*1.35:S.h/2);
+  const gx=cx+r*1.6,gw=S.x+S.w-gx-10,gy=cy+r*1.55,gh=S.y+S.h-gy-6;this.geo={cx,cy,r,gx,gw,gy,gh};
+  g.lineWidth=1;g.strokeStyle='rgba(234,241,255,.18)';
+  g.beginPath();g.moveTo(cx-r*1.3,cy);g.lineTo(cx+r*1.3,cy);g.moveTo(cx,cy-r*1.3);g.lineTo(cx,cy+r*1.3);g.stroke();
+  g.beginPath();g.arc(cx,cy,r,0,TAU);g.strokeStyle='rgba(234,241,255,.55)';g.lineWidth=1.4;g.stroke();
+  const px=cx+r*Math.cos(th),py=cy-r*Math.sin(th);
+  g.beginPath();g.arc(cx,cy,r*.22,0,-th,true);g.strokeStyle=GOLD;g.lineWidth=1.2;g.stroke();
+  g.beginPath();g.moveTo(cx,cy);g.lineTo(px,py);g.strokeStyle=CREAM;g.lineWidth=1.6;g.stroke();
+  if(sin)glow(()=>{g.beginPath();g.moveTo(px,cy);g.lineTo(px,py);g.strokeStyle=GOLD;g.lineWidth=2.4;g.stroke()},GOLD,10);
+  if(cos)glow(()=>{g.beginPath();g.moveTo(cx,py);g.lineTo(px,py);g.strokeStyle=CYAN;g.lineWidth=2.4;g.stroke()},CYAN,10);
+  if(sin&&gw>40){
+   g.strokeStyle='rgba(234,241,255,.18)';g.lineWidth=1;g.beginPath();g.moveTo(gx,cy);g.lineTo(gx+gw,cy);g.stroke();
+   g.beginPath();for(let i=0;i<=120;i++){const a=i/120*TAU;g.lineTo(gx+a/TAU*gw,cy-r*Math.sin(a))}g.strokeStyle='rgba(240,205,98,.18)';g.stroke();
+   glow(()=>{g.beginPath();for(let i=0;i<=120;i++){const a=i/120*th;g.lineTo(gx+a/TAU*gw,cy-r*Math.sin(a))}g.strokeStyle=GOLD;g.lineWidth=2.2;g.stroke()},GOLD,12);
+   const qx=gx+th/TAU*gw;g.setLineDash([3,4]);g.beginPath();g.moveTo(px,py);g.lineTo(qx,py);g.strokeStyle='rgba(240,205,98,.5)';g.lineWidth=1;g.stroke();g.setLineDash([]);
+   dot(qx,py,4,GOLD);label('sin θ',gx+gw,cy-r-8,GOLD,'right');
+  }
+  if(cos&&gh>40){
+   g.strokeStyle='rgba(234,241,255,.18)';g.lineWidth=1;g.beginPath();g.moveTo(cx,gy);g.lineTo(cx,gy+gh);g.stroke();
+   g.beginPath();for(let i=0;i<=120;i++){const a=i/120*TAU;g.lineTo(cx+r*Math.cos(a),gy+a/TAU*gh)}g.strokeStyle='rgba(95,227,255,.18)';g.stroke();
+   glow(()=>{g.beginPath();for(let i=0;i<=120;i++){const a=i/120*th;g.lineTo(cx+r*Math.cos(a),gy+a/TAU*gh)}g.strokeStyle=CYAN;g.lineWidth=2.2;g.stroke()},CYAN,12);
+   const qy=gy+th/TAU*gh;g.setLineDash([3,4]);g.beginPath();g.moveTo(px,py);g.lineTo(px,qy);g.strokeStyle='rgba(95,227,255,.5)';g.lineWidth=1;g.stroke();g.setLineDash([]);
+   dot(px,qy,4,CYAN);label('cos θ',cx+r+8,gy+gh-4,CYAN);
+  }
+  glow(()=>dot(px,py,5,'#fff'),GOLD,14);
+ },
+ read(){const t=this.th;return[['θ',t.toFixed(2)+' rad'],['degrees',(t*180/Math.PI).toFixed(1)+'°'],['sin θ',f3(Math.sin(t))],['cos θ',f3(Math.cos(t))]]}
+});
+
+/* 2 - Circle theorems (GCSE) */
+SC.push({key:'circle-theorems',lvl:'GCSE',topic:'Circle theorems',title:'Twice the angle',
+ fx:'∠AOB = 2 × ∠APB',
+ desc:'Fix A and B on the circle and let P wander round the major arc. The angle at P never changes, and it is always exactly half the angle at the centre. Add a second point and the angles in the same segment match. Make AB a diameter and the angle locks at 90°.',
+ chips:{label:'Theorem',items:['Centre','Same segment','Semicircle'],val:'Centre'},
+ sl:{label:'Angle at centre',min:30,max:170,step:1,val:110,fmt:v=>v+'°'},
+ s:0,pA:null,hint:'drag P, A or B',
+ onChip(){this.pA=null},
+ grab(x,y){const q=this.geo;if(!q)return null;let best=null,bd=46;for(const k of ['P','A','B','Q']){const p=q[k];if(!p)continue;const d=Math.hypot(x-p[0],y-p[1]);if(d<bd){bd=d;best=k}}return best},
+ drag(x,y,S,h){const q=this.geo,ph=Math.atan2(q.cy-y,x-q.cx);
+  if(h==='P'||h==='Q'){this.pA=ph}
+  else{if(this.chips.val==='Semicircle'){this.chips.val='Centre';syncChips()}this.sl.val=clamp(Math.round(Math.abs(wrap(ph+Math.PI/2))*360/Math.PI),30,170);this.sl.auto=false}},
+ draw(S,dt){
+  if(playing&&this.pA===null)this.s+=dt;
+  const semi=this.chips.val==='Semicircle',same=this.chips.val==='Same segment';
+  const a=(semi?180:this.sl.val)*Math.PI/360;
+  const r=Math.min(S.w,S.h*.85)*.42*S.z,cx=S.cx,cy=S.cy;
+  const at=ph=>[cx+r*Math.cos(ph),cy-r*Math.sin(ph)];
+  const A=at(-Math.PI/2-a),B=at(-Math.PI/2+a),O=[cx,cy];
+  const span=Math.PI-a-.22,pd=this.pA===null?span*Math.sin(this.s*.55):clamp(wrap(this.pA-Math.PI/2),-span,span);
+  const P=at(Math.PI/2+pd),Q=at(Math.PI/2+span*Math.sin(this.s*.55+2.1));this.geo={cx,cy,P,A,B,Q:same?Q:null};
+  g.beginPath();g.arc(cx,cy,r,0,TAU);g.strokeStyle='rgba(234,241,255,.5)';g.lineWidth=1.4;g.stroke();
+  const seg=(u,v,c,w)=>{g.beginPath();g.moveTo(u[0],u[1]);g.lineTo(v[0],v[1]);g.strokeStyle=c;g.lineWidth=w;g.stroke()};
+  const ang=(V,U,X,c,rr,txt)=>{const a1=Math.atan2(U[1]-V[1],U[0]-V[0]),a2=Math.atan2(X[1]-V[1],X[0]-V[0]);let d=a2-a1;while(d>Math.PI)d-=TAU;while(d<-Math.PI)d+=TAU;
+   g.beginPath();g.moveTo(V[0],V[1]);g.arc(V[0],V[1],rr,a1,a1+d,d<0);g.closePath();g.fillStyle=rgba(c,.18);g.fill();g.strokeStyle=c;g.lineWidth=1.4;g.stroke();
+   const m=a1+d/2;label(txt,V[0]+Math.cos(m)*(rr+20),V[1]+Math.sin(m)*(rr+20)+4,c,'center')};
+  seg(A,B,'rgba(234,241,255,.2)',1);
+  if(!semi){seg(O,A,CYAN,1.8);seg(O,B,CYAN,1.8);ang(O,A,B,CYAN,r*.16,(2*a*180/Math.PI).toFixed(0)+'°')}
+  else seg(A,B,CYAN,1.8);
+  const dp=(X,c)=>{seg(X,A,c,1.8);seg(X,B,c,1.8);ang(X,A,B,c,r*.13,(a*180/Math.PI).toFixed(0)+'°')};
+  glow(()=>dp(P,GOLD),GOLD,8);if(same)dp(Q,ROSE);
+  [[A,'A',CREAM],[B,'B',CREAM],[O,'O',CYAN],[P,'P',GOLD]].concat(same?[[Q,'Q',ROSE]]:[]).forEach(([p,n,c])=>{dot(p[0],p[1],4,c);const dx=p[0]-cx,dy=p[1]-cy,L=Math.hypot(dx,dy)||1;label(n,p[0]+(n==='O'?-14:dx/L*16),p[1]+(n==='O'?-8:dy/L*16)+4,c,'center')});
+ },
+ read(){const semi=this.chips.val==='Semicircle',c=semi?180:this.sl.val;return[['∠AOB',c+'°'],['∠APB',(c/2)+'°'],['ratio','2 : 1']]}
+});
+
+/* 3 - Volumes of revolution (A-level) */
+const CURV={'Sine arch':u=>Math.sin(u),'Vase':u=>.58+.3*Math.sin(2*u-.6),'Bell':u=>.12+.85*Math.exp(-3*(u-Math.PI/2)**2),'Cone':u=>u/Math.PI};
+SC.push({key:'volume',lvl:'A-level',topic:'Volumes of revolution',title:'Spun into volume',
+ fx:'V = π ∫ y² dx',
+ desc:'Spin a curve once round the x-axis and it sweeps out a solid. The gold disc is one thin slice with area πy². The integral adds up every slice from one end to the other. Drag the slider to stop the disc anywhere along the axis.',
+ chips:{label:'Curve',items:Object.keys(CURV),val:'Sine arch'},
+ sl:{label:'Slice at x',min:0,max:3.14,step:.01,val:0,fmt:v=>v.toFixed(2),auto:true},
+ c:0,turn:0,is3d:true,hint:'drag to turn · pinch to zoom',
+ enter(){this.c=0;this.sl.auto=true},onChip(){this.c=0;this.sl.auto=true},
+ vol(){const f=CURV[this.chips.val],n=200,h=Math.PI/n;let s=0;for(let i=0;i<=n;i++){const y=f(i*h);s+=(i===0||i===n?1:i%2?4:2)*y*y}return Math.PI*s*h/3},
+ draw(S,dt){
+  if(playing)this.c=(this.c+dt/14)%1;
+  const f=CURV[this.chips.val],L=Math.PI;
+  this.turn=this.sl.auto?ease(this.c/.4):1;
+  if(this.sl.auto){const k=ease((this.c-.45)/.5);this.sl.val=+(k*L).toFixed(2)}
+  const X=u=>u/L*3.2-1.6,ph=this.turn*TAU;
+  path3([[-2,0,0],[2,0,0]],S,'rgba(234,241,255,.3)',1);
+  const mer=24;for(let j=0;j<=mer;j++){const p=j/mer*TAU;if(p>ph+1e-6)break;const pts=[];for(let i=0;i<=40;i++){const u=i/40*L,y=f(u);pts.push([X(u),y*Math.cos(p),y*Math.sin(p)])}path3(pts,S,'rgba(95,227,255,.32)',1)}
+  for(let i=0;i<=16;i++){const u=i/16*L,y=f(u),pts=[];for(let k=0;k<=48;k++){const p=k/48*ph;pts.push([X(u),y*Math.cos(p),y*Math.sin(p)])}path3(pts,S,'rgba(95,227,255,.22)',1)}
+  const prof=p=>{const pts=[];for(let i=0;i<=80;i++){const u=i/80*L,y=f(u);pts.push([X(u),y*Math.cos(p),y*Math.sin(p)])}return pts};
+  path3(prof(0),S,'rgba(240,205,98,.45)',1.4);
+  glow(()=>path3(prof(ph),S,GOLD,2.4),GOLD,12);
+  if(this.turn>=1){const u=this.sl.val,y=f(u),pts=[];for(let k=0;k<=48;k++){const p=k/48*TAU;pts.push([X(u),y*Math.cos(p),y*Math.sin(p)])}
+   g.beginPath();pts.forEach((p,i)=>{const q=P3(p,S);i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1])});g.fillStyle='rgba(240,205,98,.28)';g.fill();
+   glow(()=>path3(pts,S,GOLD,2),GOLD,14);path3([[X(u),0,0],[X(u),y,0]],S,CREAM,1.2)}
+ },
+ read(){const f=CURV[this.chips.val],u=this.sl.val,y=f(u);const V=this.vol();return[['turned',Math.round(this.turn*100)+'%'],['volume swept',(V*this.turn).toFixed(3)],['slice y',y.toFixed(3)],['slice area πy²',(Math.PI*y*y).toFixed(3)]]}
+});
+
+/* 4 - Matrices (Further) */
+const MAT={Stretch:{M:[[1.6,.4,0],[.4,1,0],[0,0,1.2]],v:[2,1,0],eig:'1.8, 0.8, 1.2'},
+ Turn:{rot:true,v:[0,1,0],eig:'1, ±i'},
+ Flip:{M:[[-1,0,0],[0,1,0],[0,0,1]],v:[1,0,0],eig:'−1, 1, 1'},
+ Shear:{M:[[1,.9,0],[0,1,0],[0,0,1]],v:[1,0,0],eig:'1, 1, 1'}};
+const mul=(M,p)=>[0,1,2].map(i=>M[i][0]*p[0]+M[i][1]*p[1]+M[i][2]*p[2]);
+const det=M=>M[0][0]*(M[1][1]*M[2][2]-M[1][2]*M[2][1])-M[0][1]*(M[1][0]*M[2][2]-M[1][2]*M[2][0])+M[0][2]*(M[1][0]*M[2][1]-M[1][1]*M[2][0]);
+SC.push({key:'matrix',lvl:'Further',topic:'Linear algebra',title:'What a matrix does',
+ fx:'A<b>v</b> = λ<b>v</b>',
+ desc:'A 3×3 matrix moves the whole of space at once. Cyan, cream and rose show where the three axes land. Gold is an eigenvector: the matrix may stretch it or flip it, but it cannot knock it off its line. The cube’s volume scales by the determinant.',
+ chips:{label:'Matrix',items:Object.keys(MAT),val:'Stretch'},
+ sl:{label:'Amount',min:0,max:1,step:.01,val:0,fmt:v=>Math.round(v*100)+'%',auto:true},
+ c:0,is3d:true,hint:'drag to turn · pinch to zoom',
+ enter(){this.c=0;this.sl.auto=true},onChip(){this.c=0;this.sl.auto=true},
+ cur(){const m=MAT[this.chips.val],t=this.sl.val;if(m.rot){const a=t*Math.PI/2,c=Math.cos(a),s=Math.sin(a);return[[c,0,s],[0,1,0],[-s,0,c]]}
+  return m.M.map((r,i)=>r.map((x,j)=>(i===j?1:0)*(1-t)+x*t))},
+ draw(S,dt){
+  if(playing)this.c=(this.c+dt/9)%1;
+  if(this.sl.auto){const c=this.c;this.sl.val=c<.1?0:c<.45?ease((c-.1)/.35):c<.7?1:ease(1-(c-.7)/.25)}
+  const M=this.cur(),m=MAT[this.chips.val];S={...S,sc:S.sc*.85};
+  const q=.7,E=2.1;for(let a=-3;a<=3;a++)for(let b=-3;b<=3;b++){const al=.05+.07*(1-Math.max(Math.abs(a),Math.abs(b))/3),c=`rgba(95,227,255,${al.toFixed(3)})`;
+   path3([mul(M,[-E,a*q,b*q]),mul(M,[E,a*q,b*q])],S,c,1);path3([mul(M,[a*q,-E,b*q]),mul(M,[a*q,E,b*q])],S,c,1);path3([mul(M,[a*q,b*q,-E]),mul(M,[a*q,b*q,E])],S,c,1)}
+  const V=[];for(let i=0;i<8;i++)V.push(mul(M,[i&1?1:-1,i&2?1:-1,i&4?1:-1].map(x=>x*.7)));
+  [[0,1],[2,3],[4,5],[6,7],[0,2],[1,3],[4,6],[5,7],[0,4],[1,5],[2,6],[3,7]].forEach(([a,b])=>path3([V[a],V[b]],S,'rgba(234,241,255,.55)',1.2));
+  [[0,1,3,2],[4,5,7,6],[0,1,5,4]].forEach(f=>{g.beginPath();f.forEach((i,k)=>{const q=P3(V[i],S);k?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1])});g.closePath();g.fillStyle='rgba(95,227,255,.06)';g.fill()});
+  const L=Math.hypot(...m.v),u=m.v.map(x=>x/L*2.3);
+  path3([u.map(x=>-x),u],S,'rgba(240,205,98,.35)',1);
+  const ev=mul(M,m.v.map(x=>x/L*1.25));glow(()=>arrow3([0,0,0],ev,S,GOLD,2.6),GOLD,14);
+  arrow3([0,0,0],mul(M,[1.25,0,0]),S,CYAN,2);arrow3([0,0,0],mul(M,[0,1.25,0]),S,CREAM,2);arrow3([0,0,0],mul(M,[0,0,1.25]),S,ROSE,2);
+ },
+ read(){const d=det(this.cur());return[['det',f3(d)],['volume ×',f3(Math.abs(d))],['orientation',d<-1e-3?'flipped':Math.abs(d)<1e-3?'flattened':'kept'],['eigenvalues',MAT[this.chips.val].eig]]}
+});
+
+/* 5 - Complex functions (Further) */
+const CF={'z²':{f:(x,y)=>[x*x-y*y,2*x*y],z:[[0,0]],p:[]},
+ 'z³ − 1':{f:(x,y)=>[x*x*x-3*x*y*y-1,3*x*x*y-y*y*y],z:[[1,0],[-.5,.866],[-.5,-.866]],p:[]},
+ '(z−1)/(z+1)':{f:(x,y)=>{const d=(x+1)**2+y*y||1e-12;return[((x-1)*(x+1)+y*y)/d,(2*y)/d]},z:[[1,0]],p:[[-1,0]]},
+ 'sin z':{f:(x,y)=>[Math.sin(x)*Math.cosh(y),Math.cos(x)*Math.sinh(y)],z:[-2,-1,0,1,2].map(k=>[k*Math.PI,0]),p:[]}};
+const PAL=[[95,227,255],[19,45,107],[240,205,98],[242,145,154],[95,227,255]];
+const oc=document.createElement('canvas'),og=oc.getContext('2d');
+SC.push({key:'complex',lvl:'Further',topic:'Complex numbers',title:'Painting the plane',
+ fx:'w = f(z)',
+ desc:'Every point z is coloured by the argument of f(z), and each ring marks |f(z)| doubling. Zeros are where every colour meets going one way, poles where they meet going the other. Count how many times the colours cycle round a point and you have its order.',
+ chips:{label:'Function',items:Object.keys(CF),val:'z³ − 1'},
+ sl:{label:'View ±',min:.5,max:8,step:.1,val:2,fmt:v=>v.toFixed(1)},
+ ph:0,ox:0,oy:0,hint:'drag to move · pinch to zoom',
+ onChip(){this.ox=this.oy=0},resetView(){this.ox=this.oy=0;this.sl.val=2},
+ pan(dx,dy,S){const u=2*this.sl.val/S.w;this.ox-=dx*u;this.oy+=dy*u},
+ pinch(r,mx,my,S){this.sl.val=+clamp(this.sl.val/r,.5,8).toFixed(2);this.pan(mx,my,S)},
+ draw(S,dt){
+  if(playing)this.ph+=dt*.35;
+  const F=CF[this.chips.val],R=this.sl.val,asp=S.h/S.w,w=Math.round(Math.min(300,S.w*.6)),h=Math.round(w*asp);
+  if(oc.width!==w||oc.height!==h){oc.width=w;oc.height=h}
+  const img=og.createImageData(w,h),d=img.data,ph=this.ph;
+  for(let j=0;j<h;j++)for(let i=0;i<w;i++){
+   const x=this.ox+(i/w*2-1)*R,y=this.oy-(j/h*2-1)*R*asp,[u,v]=F.f(x,y);
+   let a=(Math.atan2(v,u)/TAU+ph/TAU)%1;if(a<0)a+=1;
+   const s=a*4,k=Math.floor(s),t=s-k,c0=PAL[k],c1=PAL[k+1];
+   const m=Math.log2(Math.hypot(u,v)+1e-12),band=m-Math.floor(m);
+   const L=(.35+.65*band)*(.82+.18*Math.min(1,Math.abs(Math.sin(a*Math.PI*12))*3));
+   const o=(j*w+i)*4;d[o]=(c0[0]+(c1[0]-c0[0])*t)*L;d[o+1]=(c0[1]+(c1[1]-c0[1])*t)*L;d[o+2]=(c0[2]+(c1[2]-c0[2])*t)*L;d[o+3]=255}
+  og.putImageData(img,0,0);
+  g.save();g.beginPath();g.roundRect(S.x,S.y,S.w,S.h,14);g.clip();g.imageSmoothingEnabled=true;g.globalAlpha=.92;g.drawImage(oc,S.x,S.y,S.w,S.h);g.restore();
+  const to=(x,y)=>[S.x+((x-this.ox)/R+1)/2*S.w,S.y+(1-(y-this.oy)/(R*asp))/2*S.h];
+  g.strokeStyle='rgba(7,22,55,.45)';g.lineWidth=1;const o=to(0,0);g.beginPath();g.moveTo(S.x,o[1]);g.lineTo(S.x+S.w,o[1]);g.moveTo(o[0],S.y);g.lineTo(o[0],S.y+S.h);g.stroke();
+  F.z.forEach(([x,y])=>{const q=to(x,y);if(q[0]<S.x||q[0]>S.x+S.w||q[1]<S.y||q[1]>S.y+S.h)return;g.beginPath();g.arc(q[0],q[1],6,0,TAU);g.strokeStyle='#fff';g.lineWidth=2;g.stroke()});
+  F.p.forEach(([x,y])=>{const q=to(x,y);if(q[0]<S.x||q[0]>S.x+S.w||q[1]<S.y||q[1]>S.y+S.h)return;g.beginPath();g.moveTo(q[0]-6,q[1]-6);g.lineTo(q[0]+6,q[1]+6);g.moveTo(q[0]+6,q[1]-6);g.lineTo(q[0]-6,q[1]+6);g.strokeStyle='#fff';g.lineWidth=2;g.stroke()});
+  label('Re',S.x+S.w-8,o[1]-6,'rgba(7,22,55,.8)','right');label('Im',o[0]+6,S.y+14,'rgba(7,22,55,.8)');
+ },
+ read(){const F=CF[this.chips.val],R=this.sl.val;const vis=F.z.filter(([x])=>Math.abs(x-this.ox)<=R).length;return[['zeros (○) in view',vis+(this.chips.val==='z²'?' (double)':'')],['poles (×)',F.p.length||'none'],['real part',(this.ox-R).toFixed(1)+' to '+(this.ox+R).toFixed(1)]]}
+});
+
+/* 6 - Fourier epicycles (Enrichment) */
+function shape(n){const N=256,pts=[];for(let i=0;i<N;i++){const t=i/N*TAU;let x,y;
+ if(n==='Heart'){x=16*Math.sin(t)**3;y=13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t)}
+ else if(n==='Infinity'){const q=1+Math.sin(t)**2;x=Math.cos(t)/q;y=Math.sin(t)*Math.cos(t)/q}
+ else if(n==='Knot'){x=Math.sin(t)+2*Math.sin(2*t);y=Math.cos(t)-2*Math.cos(2*t)}
+ else if(n==='Square'){const u=i/N*4,k=Math.floor(u),f=u-k,c=[[-1,-1],[1,-1],[1,1],[-1,1],[-1,-1]];x=c[k][0]+(c[k+1][0]-c[k][0])*f;y=c[k][1]+(c[k+1][1]-c[k][1])*f}
+ else{const u=i/N*10,k=Math.floor(u),f=u-k,Pq=j=>{const a=Math.PI/2+j*Math.PI/5,r=j%2?.4:1;return[r*Math.cos(a),r*Math.sin(a)]},A=Pq(k),B=Pq(k+1);x=A[0]+(B[0]-A[0])*f;y=A[1]+(B[1]-A[1])*f}
+ pts.push([x,y])}
+ const mx=pts.reduce((s,p)=>s+p[0],0)/N,my=pts.reduce((s,p)=>s+p[1],0)/N;let R=0;pts.forEach(p=>{p[0]-=mx;p[1]-=my;R=Math.max(R,Math.abs(p[0]),Math.abs(p[1]))});pts.forEach(p=>{p[0]/=R;p[1]/=R});return pts}
+SC.push({key:'circles',lvl:'Enrichment',topic:'Fourier series',title:'Circles that draw',
+ fx:'f(t) = Σ c<sub>n</sub> e<sup>int</sup>',
+ desc:'Any closed curve is a chain of spinning arrows, each turning a whole number of times per lap. The faint line is the true shape. The gold line is what your arrows can actually reach. Add more arrows until the two agree.',
+ chips:{label:'Curve',items:['Heart','Square','Star','Infinity','Knot'],val:'Heart'},
+ sl:{label:'Arrows',min:1,max:80,step:1,val:8,fmt:v=>v},
+ tau:0,hold:0,hint:'drag to wind · pinch to zoom',
+ pan(dx){this.tau=((this.tau+dx/500)%1+1)%1;this.hold=1.5},
+ enter(){this.build()},onChip(){this.build()},onSlide(){this.recon()},
+ build(){const p=shape(this.chips.val),N=p.length,co=[];
+  for(let k=-N/2;k<N/2;k++){let re=0,im=0;for(let n=0;n<N;n++){const a=-TAU*k*n/N;re+=p[n][0]*Math.cos(a)-p[n][1]*Math.sin(a);im+=p[n][0]*Math.sin(a)+p[n][1]*Math.cos(a)}co.push({k,re:re/N,im:im/N,r:Math.hypot(re,im)/N})}
+  co.sort((a,b)=>b.r-a.r);this.pts=p;this.co=co;this.tau=0;this.recon()},
+ at(t,K){let x=0,y=0;for(let j=0;j<K;j++){const c=this.co[j],a=TAU*c.k*t,ca=Math.cos(a),sa=Math.sin(a);x+=c.re*ca-c.im*sa;y+=c.re*sa+c.im*ca}return[x,y]},
+ recon(){const K=this.sl.val;this.rc=[];for(let i=0;i<=400;i++)this.rc.push(this.at(i/400,K));
+  let e=0;this.pts.forEach((p,n)=>{const q=this.at(n/this.pts.length,K);e+=Math.hypot(p[0]-q[0],p[1]-q[1])});this.err=e/this.pts.length/2*100},
+ draw(S,dt){
+  if(this.hold>0)this.hold-=dt;else if(playing)this.tau=(this.tau+dt/9)%1;
+  const sc=Math.min(S.w,S.h*.85)*.44*S.z,cx=S.cx,cy=S.cy,TX=p=>[cx+p[0]*sc,cy-p[1]*sc];
+  g.beginPath();this.pts.forEach((p,i)=>{const q=TX(p);i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1])});g.closePath();g.strokeStyle='rgba(234,241,255,.22)';g.lineWidth=1.4;g.stroke();
+  const n=Math.floor(this.tau*400);
+  g.beginPath();this.rc.forEach((p,i)=>{const q=TX(p);i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1])});g.strokeStyle='rgba(255,212,94,.12)';g.lineWidth=1.2;g.stroke();
+  glow(()=>{for(let k=0;k<14;k++){g.beginPath();for(let i=0;i<=22;i++){const ix=((n-308+k*22+i)%400+400)%400,q=TX(this.rc[ix]);i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1])}g.strokeStyle=`rgba(255,212,94,${((k+1)/14).toFixed(2)})`;g.lineWidth=1+1.8*(k+1)/14;g.stroke()}},GOLD,14);
+  let x=0,y=0;const K=this.sl.val;
+  for(let j=0;j<K;j++){const c=this.co[j],a=TAU*c.k*this.tau,nx=x+c.re*Math.cos(a)-c.im*Math.sin(a),ny=y+c.re*Math.sin(a)+c.im*Math.cos(a);
+   const A=TX([x,y]),B=TX([nx,ny]);
+   if(c.r*sc>1.5){g.beginPath();g.arc(A[0],A[1],c.r*sc,0,TAU);g.strokeStyle='rgba(95,227,255,.16)';g.lineWidth=1;g.stroke()}
+   g.beginPath();g.moveTo(A[0],A[1]);g.lineTo(B[0],B[1]);g.strokeStyle=j<1?CREAM:'rgba(234,241,255,.7)';g.lineWidth=j<3?1.6:1;g.stroke();x=nx;y=ny}
+  const E=TX([x,y]);glow(()=>dot(E[0],E[1],4.5,'#fff'),GOLD,14);
+ },
+ read(){return[['arrows',this.sl.val],['lap',Math.round(this.tau*100)+'%'],['average miss',this.err.toFixed(1)+'%']]}
+});
+
+/* 7 - Soap film (Enrichment) */
+const UMAX=1.19967864;
+SC.push({key:'soap-film',lvl:'Enrichment',topic:'Minimal surfaces',title:'Soap film',
+ fx:'r = a cosh(z / a)',
+ desc:'Dip two rings in soap and the film pulls itself to the smallest area it can find: a catenoid. Pull the rings apart and the neck thins. Once the gap passes about 1.33 times the radius no catenoid can exist, and the film snaps into two flat discs.',
+ chips:{label:'Rings',items:['Breathe','Hold'],val:'Breathe'},
+ sl:{label:'Gap ÷ radius',min:.2,max:1.6,step:.01,val:.8,fmt:v=>v.toFixed(2),auto:true},
+ c:0,is3d:true,hint:'pinch to pull the rings apart',
+ pinch(r){this.sl.val=+clamp(this.sl.val*r,.2,1.6).toFixed(2);this.sl.auto=false;if(this.chips.val!=='Hold'){this.chips.val='Hold';syncChips()}},
+ enter(){this.sl.auto=this.chips.val==='Breathe'},onChip(v){this.sl.auto=v==='Breathe'},
+ solve(h){if(h>2/Math.cosh(UMAX)*UMAX)return null;const c=2/h;let lo=1e-4,hi=UMAX;for(let i=0;i<60;i++){const m=(lo+hi)/2;Math.cosh(m)/m>c?lo=m:hi=m}return h/(2*lo)},
+ draw(S,dt){
+  if(playing)this.c+=dt;
+  if(this.sl.auto)this.sl.val=+(.85+.55*Math.sin(this.c*.45)).toFixed(2);
+  const h=this.sl.val,a=this.solve(h);S={...S,sc:S.sc*1.05};
+  const ring=z=>{const p=[];for(let k=0;k<=64;k++){const t=k/64*TAU;p.push([Math.cos(t),z,Math.sin(t)])}return p};
+  if(a){for(let j=0;j<20;j++){const t=j/20*TAU,p=[];for(let i=0;i<=30;i++){const z=-h/2+i/30*h,r=a*Math.cosh(z/a);p.push([r*Math.cos(t),z,r*Math.sin(t)])}path3(p,S,'rgba(95,227,255,.35)',1)}
+   for(let i=1;i<8;i++){const z=-h/2+i/8*h,r=a*Math.cosh(z/a),p=[];for(let k=0;k<=64;k++){const t=k/64*TAU;p.push([r*Math.cos(t),z,r*Math.sin(t)])}path3(p,S,i===4?'rgba(242,145,154,.8)':'rgba(95,227,255,.22)',i===4?1.6:1)}}
+  else[-h/2,h/2].forEach(z=>{g.beginPath();ring(z).forEach((p,i)=>{const q=P3(p,S);i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1])});g.fillStyle='rgba(95,227,255,.14)';g.fill()});
+  glow(()=>{path3(ring(-h/2),S,GOLD,2.6);path3(ring(h/2),S,GOLD,2.6)},GOLD,14);
+ },
+ read(){const h=this.sl.val,a=this.solve(h);return a?[['film','catenoid'],['neck radius',a.toFixed(3)],['film area',(Math.PI*a*(h+a*Math.sinh(h/a))).toFixed(3)],['two discs',(2*Math.PI).toFixed(3)]]:[['film','popped: two discs'],['neck radius','—'],['film area',(2*Math.PI).toFixed(3)],['limit','1.33 × radius']]}
+});
+
+/* 8 - Lorenz (Enrichment) */
+SC.push({key:'butterfly',lvl:'Enrichment',topic:'Differential equations',title:'The butterfly',
+ fx:'ẋ = σ(y − x), &nbsp;ẏ = x(ρ − z) − y, &nbsp;ż = xy − βz',
+ desc:'Three equations and three fixed numbers: σ = 10, β = 8/3 and ρ. Two paths start a hair apart and obey exactly the same rules, yet the gap grows until they sit on different wings. Drag ρ below about 24.7 and the wings settle into a single point.',
+ chips:{label:'Starting gap',items:['10⁻⁹','10⁻⁶','10⁻³'],val:'10⁻⁶'},
+ sl:{label:'ρ',min:5,max:40,step:.1,val:28,fmt:v=>v.toFixed(1)},
+ is3d:true,hint:'drag to turn · pinch to zoom',
+ enter(){this.seed()},onChip(){this.seed()},
+ seed(){const e={'10⁻⁹':1e-9,'10⁻⁶':1e-6,'10⁻³':1e-3}[this.chips.val];this.A=[1,1,20];this.B=[1+e,1,20];this.ta=[];this.tb=[];this.t=0},
+ step(s,h){const r=this.sl.val,F=([x,y,z])=>[10*(y-x),x*(r-z)-y,x*y-8/3*z],k1=F(s),k2=F(s.map((v,i)=>v+h/2*k1[i])),k3=F(s.map((v,i)=>v+h/2*k2[i])),k4=F(s.map((v,i)=>v+h*k3[i]));return s.map((v,i)=>v+h/6*(k1[i]+2*k2[i]+2*k3[i]+k4[i]))},
+ draw(S,dt){
+  if(playing){const n=Math.min(12,Math.round(dt/.004));for(let i=0;i<n;i++){this.A=this.step(this.A,.004);this.B=this.step(this.B,.004);this.t+=.004;if(i%2===0){this.ta.push(this.A);this.tb.push(this.B)}}
+   if(this.ta.length>1400){this.ta.splice(0,this.ta.length-1400);this.tb.splice(0,this.tb.length-1400)}}
+  const zc=Math.max(this.sl.val-1,0),M=p=>[p[0]/20,(p[2]-zc)/20,p[1]/20];S={...S,sc:S.sc*.95};
+  const trail=(tr,col)=>{const L=tr.length;for(let s=0;s<L-1;s+=70){const seg=tr.slice(s,Math.min(L,s+71)).map(M);path3(seg,S,rgba(col,.12+.75*(s/L)),1.3)}};
+  trail(this.ta,CYAN);trail(this.tb,ROSE);
+  const a=P3(M(this.A),S),b=P3(M(this.B),S);glow(()=>{dot(a[0],a[1],4.5,CYAN);dot(b[0],b[1],4.5,ROSE)},GOLD,16);
+ },
+ read(){const d=Math.hypot(this.A[0]-this.B[0],this.A[1]-this.B[1],this.A[2]-this.B[2]);return[['ρ',this.sl.val.toFixed(1)],['gap now',d<.01?d.toExponential(2):d.toFixed(2)],['time',this.t.toFixed(1)+' s']]}
+});
+
+/* ---------- UI ---------- */
+const LV=['All','GCSE','A-level','Further','Enrichment'];let filt='All',cur=null;
+SC.forEach((s,i)=>s.n=String(i+1).padStart(2,'0'));
+const list=()=>SC.filter(s=>filt==='All'||s.lvl===filt);
+function renderNav(){$('filters').innerHTML=LV.map(l=>`<button class="lv${l===filt?' on':''}" data-l="${l}">${l}</button>`).join('')}
+function renderStrip(){$('strip').innerHTML=list().map(s=>`<button class="tile${s===cur?' on':''}" data-k="${s.key}"><small>${s.n} ${s.lvl}</small><span>${s.title}</span></button>`).join('');
+ const on=$('strip').querySelector('.on');if(on)on.scrollIntoView({inline:'nearest',block:'nearest',behavior:'smooth'})}
+function pct(el){el.style.setProperty('--p',(el.value-el.min)/(el.max-el.min)*100+'%')}
+function renderCard(){const s=cur,open=$('card').classList.contains('open');
+ $('card').innerHTML=`<div class="grab" id="grab" aria-hidden="true"><span></span></div>
+ <div class="top" id="top"><button class="nx" id="prev" aria-label="Previous scene">‹</button><div class="tt"><div class="kick">${s.n} · ${s.lvl} · ${s.topic}</div><h1>${s.title}</h1></div><button class="nx" id="next" aria-label="Next scene">›</button></div>
+ <div class="ctl"><div class="lab">${s.chips.label}</div><div class="opts">${s.chips.items.map(i=>`<button class="opt${i===s.chips.val?' on':''}" data-o="${i}">${i}</button>`).join('')}</div>
+ <div class="lab"><label for="sl">${s.sl.label}</label><i id="slv">${s.sl.fmt(s.sl.val)}</i></div>
+ <input id="sl" type="range" min="${s.sl.min}" max="${s.sl.max}" step="${s.sl.step}" value="${s.sl.val}"></div>
+ <button class="rm" id="rm" aria-expanded="${open}">${open?'Hide the explanation ▼':'Read how it works ▲'}</button>
+ <div class="body"><div class="fx">${s.fx}</div><p>${s.desc}</p><dl id="rd"></dl><a class="more" href="/contact.html">Learn maths like this · Get in touch</a></div>`;
+ const sl=$('sl');pct(sl);
+ sl.oninput=()=>{s.sl.val=+sl.value;s.sl.auto=false;pct(sl);$('slv').textContent=s.sl.fmt(s.sl.val);s.onSlide&&s.onSlide()};
+ $('card').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{s.chips.val=b.dataset.o;$('card').querySelectorAll('.opt').forEach(x=>x.classList.toggle('on',x===b));s.onChip&&s.onChip(s.chips.val)});
+ const step=d=>{const L=list();go(L[(L.indexOf(cur)+d+L.length)%L.length])};
+ $('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
+ $('rm').onclick=()=>setOpen(!$('card').classList.contains('open'));
+ let y0=null;const sw=e=>{y0=e.clientY};['grab','top'].forEach(id=>{$(id).addEventListener('pointerdown',sw)});
+ $('card').onpointerup=e=>{if(y0===null)return;const dy=e.clientY-y0;y0=null;if(dy<-25)setOpen(true);else if(dy>25)setOpen(false)};
+ $('grab').onclick=()=>setOpen(!$('card').classList.contains('open'));
+}
+function setOpen(o){const c=$('card');c.classList.toggle('open',o);$('rm').textContent=o?'Hide the explanation ▼':'Read how it works ▲';$('rm').setAttribute('aria-expanded',o);if(!o)c.scrollTop=0}
+function syncChips(){$('card').querySelectorAll('.opt').forEach(x=>x.classList.toggle('on',x.dataset.o===cur.chips.val))}
+function go(s,keepHash){cur=s;view.zoom=1;view.px=view.py=0;s.enter&&s.enter();renderCard();renderStrip();tourT=0;
+ $('hint').textContent=s.hint||'';
+ if(!keepHash)try{history.replaceState(null,'','#'+s.key)}catch(e){}}
+$('filters').onclick=e=>{const b=e.target.closest('.lv');if(!b)return;filt=b.dataset.l;renderNav();if(!list().includes(cur))go(list()[0]);else renderStrip()};
+$('strip').onclick=e=>{const b=e.target.closest('.tile');if(b)go(SC.find(s=>s.key===b.dataset.k))};
+const ICON={pause:'<svg viewBox="0 0 16 16"><path d="M4 2h3v12H4zm5 0h3v12H9z"/></svg>',play:'<svg viewBox="0 0 16 16"><path d="M4 2l10 6-10 6z"/></svg>'};
+function setPlay(){$('play').innerHTML=playing?ICON.pause:ICON.play;$('play').setAttribute('aria-label',playing?'Pause animation':'Play animation')}
+$('play').onclick=()=>{playing=!playing;setPlay()};
+$('tour').onclick=()=>{tour=!tour;tourT=0;$('tour').classList.toggle('on',tour)};
+addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;const L=list(),i=L.indexOf(cur);if(e.key==='ArrowRight')go(L[(i+1)%L.length]);if(e.key==='ArrowLeft')go(L[(i-1+L.length)%L.length]);if(e.key===' '){e.preventDefault();playing=!playing;setPlay()}});
+const ptr=new Map();let gest=null,lastTap=0;
+const two=()=>{const[a,b]=[...ptr.values()];return{d:Math.hypot(b[0]-a[0],b[1]-a[1]),an:Math.atan2(b[1]-a[1],b[0]-a[0]),m:[(a[0]+b[0])/2,(a[1]+b[1])/2]}};
+function resetView(){view.zoom=1;view.px=view.py=0;cur.resetView&&cur.resetView()}
+cv.addEventListener('pointerdown',e=>{e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(_){};ptr.set(e.pointerId,[e.clientX,e.clientY]);view.idle=4;
+ if(ptr.size===1){const now=performance.now();if(now-lastTap<320){resetView();lastTap=0}
+  const h=cur.grab&&cur.grab(e.clientX,e.clientY,stage());gest={mode:h?'obj':'one',h,last:[e.clientX,e.clientY],t0:now,p0:[e.clientX,e.clientY],taps:1}}
+ else if(ptr.size===2){lastTap=0;gest={mode:'two',...two()}}});
+cv.addEventListener('pointermove',e=>{if(!ptr.has(e.pointerId))return;ptr.set(e.pointerId,[e.clientX,e.clientY]);if(!gest)return;view.idle=4;
+ if(gest.mode==='two'&&ptr.size>=2){const n=two(),r=n.d/(gest.d||1),da=wrap(n.an-gest.an),mx=n.m[0]-gest.m[0],my=n.m[1]-gest.m[1];
+  if(cur.pinch)cur.pinch(r,mx,my,stage());else{view.zoom=clamp(view.zoom*r,.4,4);view.px+=mx;view.py+=my}
+  if(cur.is3d)view.yaw-=da;Object.assign(gest,n)}
+ else if(gest.mode==='obj')cur.drag(e.clientX,e.clientY,stage(),gest.h);
+ else if(gest.mode==='one'){const dx=e.clientX-gest.last[0],dy=e.clientY-gest.last[1];gest.last=[e.clientX,e.clientY];
+  if(cur.pan)cur.pan(dx,dy,stage());else if(cur.is3d){view.yaw+=dx*.008;view.pitch=clamp(view.pitch+dy*.006,-1.3,1.3)}else{view.px+=dx;view.py+=dy}}});
+function lift(e){if(ptr.size===1&&gest&&gest.taps&&performance.now()-gest.t0<250&&Math.hypot(e.clientX-gest.p0[0],e.clientY-gest.p0[1])<12)lastTap=performance.now();
+ ptr.delete(e.pointerId);if(!ptr.size)gest=null;else if(ptr.size===1)gest={mode:'one',last:[...ptr.values()][0]}}
+cv.addEventListener('pointerup',lift);cv.addEventListener('pointercancel',lift);
+cv.addEventListener('wheel',e=>{e.preventDefault();const r=Math.exp(-e.deltaY*.0015);if(cur.pinch)cur.pinch(r,0,0,stage());else view.zoom=clamp(view.zoom*r,.4,4)},{passive:false});
+cv.addEventListener('dblclick',resetView);
+
+/* ---------- frame ---------- */
+function resize(){dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr}
+addEventListener('resize',resize);resize();
+let peek=H*.7;
+function stage(){const top=$('filters').getBoundingClientRect().bottom,cr=$('card').getBoundingClientRect(),bot=$('strip').getBoundingClientRect().top;
+ if(W<900&&!$('card').classList.contains('open')){peek=cr.top;$('hint').style.bottom=(H-cr.top+8)+'px'}
+ let S=W>=900?{x:cr.right+24,y:top+6,w:W-cr.right-24-Math.max(W*.03,14),h:bot-top-12}:{x:10,y:top+4,w:W-20,h:peek-top-30};
+ S.w=Math.max(S.w,60);S.h=Math.max(S.h,60);S.z=view.zoom;S.cx=S.x+S.w/2+view.px+Math.sin(T*.31)*4;S.cy=S.y+S.h/2+view.py+Math.cos(T*.23)*3;S.sc=Math.min(S.w,S.h*.8)*.34*view.zoom;return S}
+let last=performance.now(),rdT=0,first=true;
+const DUST=Array.from({length:70},()=>({x:Math.random(),y:Math.random(),v:.004+Math.random()*.012,p:Math.random()*TAU,c:Math.random()<.3}));
+const STREAK=Array.from({length:4},(_,i)=>({l:i*3-5,t:Math.random(),v:.18+Math.random()*.2}));
+function ambient(S){
+ const hz=S.y+S.h*.5,vx=S.cx,base=H+40,dep=base-hz,off=(T*.45)%1;
+ g.lineWidth=1;
+ for(let k=0;k<16;k++){const z=k+1-off,y=hz+dep/z;if(y>base)continue;const a=Math.min(.22,.5/z)*.6;g.strokeStyle=`rgba(95,227,255,${a.toFixed(3)})`;g.beginPath();g.moveTo(0,y);g.lineTo(W,y);g.stroke()}
+ for(let l=-12;l<=12;l++){const xb=vx+l*W*.16;g.strokeStyle='rgba(95,227,255,.07)';g.beginPath();g.moveTo(vx+l*6,hz);g.lineTo(xb,base);g.stroke()}
+ const ch=S.y+S.h*.5,top=S.y-60,cd=ch-top;
+ for(let k=0;k<10;k++){const z=k+1-off,y=ch-cd/z;if(y<top)continue;g.strokeStyle=`rgba(255,212,94,${(Math.min(.12,.25/z)*.5).toFixed(3)})`;g.beginPath();g.moveTo(0,y);g.lineTo(W,y);g.stroke()}
+ STREAK.forEach(s=>{if(playing)s.t+=s.v*.016;if(s.t>1){s.t=0;s.l=Math.round(Math.random()*16-8);s.v=.18+Math.random()*.2}
+  const xb=vx+s.l*W*.16,f=t=>[vx+s.l*6+(xb-vx-s.l*6)*t,hz+(base-hz)*t],e=s.t*s.t,a=f(Math.max(0,e-.08)),b=f(e);
+  const lg=g.createLinearGradient(a[0],a[1],b[0],b[1]);lg.addColorStop(0,'rgba(255,212,94,0)');lg.addColorStop(1,'rgba(255,212,94,.55)');g.strokeStyle=lg;g.lineWidth=2;g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.stroke()});
+ DUST.forEach(d=>{if(playing){d.y-=d.v*.016;if(d.y<0){d.y=1;d.x=Math.random()}}const a=.25+.35*Math.sin(T*1.7+d.p);g.fillStyle=d.c?`rgba(255,212,94,${a.toFixed(2)})`:`rgba(95,227,255,${(a*.8).toFixed(2)})`;g.fillRect(d.x*W,d.y*H,1.6,1.6)});
+}
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;if(reduce)playing=false;
+function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;
+ if(playing)T+=dt;
+ if(tour&&playing){tourT+=dt;if(tourT>16){const L=list();go(L[(L.indexOf(cur)+1)%L.length])}}
+ if(view.idle>0)view.idle-=dt;else if(playing&&!gest){view.yaw+=dt*.16;view.pitch+=(.32+Math.sin(T*.2)*.12-view.pitch)*Math.min(1,dt*.6)}
+ g.setTransform(dpr,0,0,dpr,0,0);g.fillStyle=first?'#040b1f':'rgba(4,11,31,.34)';g.fillRect(0,0,W,H);first=false;
+ const S=stage(),gr=g.createRadialGradient(S.cx,S.cy,0,S.cx,S.cy,Math.max(S.w,S.h)*.75);gr.addColorStop(0,'rgba(40,80,170,.09)');gr.addColorStop(1,'rgba(4,11,31,0)');g.fillStyle=gr;g.fillRect(0,0,W,H);
+ ambient(S);
+ g.lineCap='round';g.lineJoin='round';
+ try{cur.draw(S,dt)}catch(err){console.error(err)}
+ rdT-=dt;if(rdT<=0){rdT=.1;const rd=$('rd');if(rd)rd.innerHTML=cur.read().map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('');
+  const sl=$('sl');if(sl&&+sl.value!==cur.sl.val&&document.activeElement!==sl){sl.value=cur.sl.val;pct(sl);$('slv').textContent=cur.sl.fmt(cur.sl.val)}}
+ requestAnimationFrame(frame)}
+renderNav();setPlay();
+const start=SC.find(s=>'#'+s.key===location.hash)||SC.find(s=>s.key==='circles');
+go(start,true);
+addEventListener('hashchange',()=>{const s=SC.find(x=>'#'+x.key===location.hash);if(s&&s!==cur)go(s,true)});
+requestAnimationFrame(frame);
+}
+</script>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Compare: Interactive Maths current vs v2</title>
+<link rel="icon" href="/images/home/logo.webp" type="image/webp">
+<style>
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:#040b1f;color:#eaf1ff;font:600 14px "Plus Jakarta Sans",system-ui,sans-serif;display:flex;flex-direction:column}
+.top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 10px;border-bottom:1px solid rgba(234,241,255,.15)}
+select,button{height:40px;border-radius:20px;border:1px solid rgba(234,241,255,.25);background:#0b1f4b;color:#eaf1ff;font:600 14px inherit;padding:0 14px}
+button.on{border-color:#ffd45e;color:#ffd45e}
+.panes{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:6px;min-height:0}
+.pane{display:flex;flex-direction:column;min-height:0}
+.pane b{padding:4px 6px;color:#ffd45e}
+iframe{flex:1;width:100%;border:1px solid rgba(234,241,255,.15);border-radius:10px;background:#071637}
+.swap .panes{grid-template-columns:1fr}
+.swap .pane.hide{display:none}
+.side .sw{display:none}
+</style>
+</head>
+<body>
+<div class="top">
+ <select id="scene" aria-label="Scene">
+  <option value="sine">01 Sine machine</option><option value="circle-theorems">02 Twice the angle</option><option value="volume">03 Spun into volume</option><option value="matrix">04 What a matrix does</option><option value="complex">05 Painting the plane</option><option value="circles" selected>06 Circles that draw</option><option value="soap-film">07 Soap film</option><option value="butterfly">08 The butterfly</option>
+ </select>
+ <button id="mSide">Side by side</button><button id="mSwap">Flick between</button>
+ <button class="sw on" id="sA">Current</button><button class="sw" id="sB">New v2</button>
+</div>
+<div class="panes">
+ <div class="pane" id="pA"><b>Current (live)</b><iframe id="fA" title="Current version"></iframe></div>
+ <div class="pane" id="pB"><b>New v2 (test)</b><iframe id="fB" title="New version"></iframe></div>
+</div>
+<script>
+{
+const $=id=>document.getElementById(id);
+const load=()=>{const k=$('scene').value;$('fA').src='/living-maths/#'+k;$('fB').src='/living-maths-v2/#'+k};
+const mode=m=>{document.body.className=m;$('mSide').classList.toggle('on',m==='side');$('mSwap').classList.toggle('on',m==='swap')};
+const show=b=>{$('pA').classList.toggle('hide',b);$('pB').classList.toggle('hide',!b);$('sA').classList.toggle('on',!b);$('sB').classList.toggle('on',b)};
+$('scene').onchange=load;$('mSide').onclick=()=>mode('side');$('mSwap').onclick=()=>mode('swap');
+$('sA').onclick=()=>show(false);$('sB').onclick=()=>show(true);
+mode(innerWidth<800?'swap':'side');show(false);load();
+}
+</script>
+</body>
+</html>
