@@ -477,7 +477,6 @@ function stage(){const top=$('filters').getBoundingClientRect().bottom,cr=$('car
  S.w=Math.max(S.w,60);S.h=Math.max(S.h,60);S.z=view.zoom;S.cx=S.x+S.w/2+view.px+Math.sin(T*.31)*4;S.cy=S.y+S.h/2+view.py+Math.cos(T*.23)*3;S.sc=Math.min(S.w,S.h*.8)*.34*view.zoom;return S}
 let last=performance.now(),rdT=0,first=true;
 const DUST=Array.from({length:70},()=>({x:Math.random(),y:Math.random(),v:.004+Math.random()*.012,p:Math.random()*TAU,c:Math.random()<.3}));
-const STREAK=Array.from({length:4},(_,i)=>({l:i*3-5,t:Math.random(),v:.18+Math.random()*.2}));
 function ambient(S){
  const hz=S.y+S.h*.5,vx=S.cx,base=H+40,dep=base-hz,off=(T*.45)%1;
  g.lineWidth=1;
@@ -485,9 +484,6 @@ function ambient(S){
  for(let l=-12;l<=12;l++){const xb=vx+l*W*.16;g.strokeStyle='rgba(95,227,255,.07)';g.beginPath();g.moveTo(vx+l*6,hz);g.lineTo(xb,base);g.stroke()}
  const ch=S.y+S.h*.5,top=S.y-60,cd=ch-top;
  for(let k=0;k<10;k++){const z=k+1-off,y=ch-cd/z;if(y<top)continue;g.strokeStyle=`rgba(255,212,94,${(Math.min(.12,.25/z)*.5).toFixed(3)})`;g.beginPath();g.moveTo(0,y);g.lineTo(W,y);g.stroke()}
- STREAK.forEach(s=>{if(playing)s.t+=s.v*.016;if(s.t>1){s.t=0;s.l=Math.round(Math.random()*16-8);s.v=.18+Math.random()*.2}
-  const xb=vx+s.l*W*.16,f=t=>[vx+s.l*6+(xb-vx-s.l*6)*t,hz+(base-hz)*t],e=s.t*s.t,a=f(Math.max(0,e-.08)),b=f(e);
-  const lg=g.createLinearGradient(a[0],a[1],b[0],b[1]);lg.addColorStop(0,'rgba(255,212,94,0)');lg.addColorStop(1,'rgba(255,212,94,.55)');g.strokeStyle=lg;g.lineWidth=2;g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.stroke()});
  DUST.forEach(d=>{if(playing){d.y-=d.v*.016;if(d.y<0){d.y=1;d.x=Math.random()}}const a=.25+.35*Math.sin(T*1.7+d.p);g.fillStyle=d.c?`rgba(255,212,94,${a.toFixed(2)})`:`rgba(95,227,255,${(a*.8).toFixed(2)})`;g.fillRect(d.x*W,d.y*H,1.6,1.6)});
 }
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;if(reduce)playing=false;
