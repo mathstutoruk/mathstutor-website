@@ -8,41 +8,51 @@
 <link rel="icon" href="/images/home/logo.webp" type="image/webp">
 <style>
 *{box-sizing:border-box}
-html,body{height:100%;margin:0}
-body{background:#040b1f;color:#eaf1ff;font:600 14px "Plus Jakarta Sans",system-ui,sans-serif;display:flex;flex-direction:column}
-.top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 10px;border-bottom:1px solid rgba(234,241,255,.15)}
-select,button{height:40px;border-radius:20px;border:1px solid rgba(234,241,255,.25);background:#0b1f4b;color:#eaf1ff;font:600 14px inherit;padding:0 14px}
-button.on{border-color:#ffd45e;color:#ffd45e}
-.panes{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:6px;min-height:0}
-.pane{display:flex;flex-direction:column;min-height:0}
-.pane b{padding:4px 6px;color:#ffd45e}
-iframe{flex:1;width:100%;border:1px solid rgba(234,241,255,.15);border-radius:10px;background:#071637}
-.swap .panes{grid-template-columns:1fr}
-.swap .pane.hide{display:none}
-.side .sw{display:none}
+html,body{height:100%;margin:0;overflow:hidden;background:#040b1f}
+iframe{position:fixed;top:0;bottom:0;height:100%;border:0;background:#071637;width:100%;left:0}
+.flick iframe.hide{visibility:hidden}
+.side #fA{width:50%;left:0}.side #fB{width:50%;left:50%;border-left:2px solid #ffd45e}
+.pill{position:fixed;z-index:9;top:16px;left:50%;transform:translateX(-50%);display:flex;padding:4px;gap:4px;border-radius:26px;background:rgba(4,11,31,.92);border:1px solid rgba(255,212,94,.5);box-shadow:0 8px 24px rgba(0,0,0,.4);font:700 13px "Plus Jakarta Sans",system-ui,sans-serif}
+.pill button{height:40px;min-width:44px;padding:0 14px;border-radius:20px;border:0;background:none;color:#eaf1ff;font:inherit;cursor:pointer;white-space:nowrap}
+.pill button.on{background:#ffd45e;color:#040b1f}
+.pill button:focus-visible{outline:2px solid #ffd45e;outline-offset:2px}
+#mode{display:none}
+@media(min-width:1000px){#mode{display:block}}
+.side #bA,.side #bB{pointer-events:none}
+.tag{display:none;position:fixed;z-index:9;bottom:12px;padding:4px 10px;border-radius:12px;background:rgba(4,11,31,.85);color:#ffd45e;font:700 12px system-ui,sans-serif}
+.side .tag{display:block}
 </style>
 </head>
-<body>
-<div class="top">
- <select id="scene" aria-label="Scene">
-  <option value="sine">01 Sine machine</option><option value="circle-theorems">02 Twice the angle</option><option value="volume">03 Spun into volume</option><option value="matrix">04 What a matrix does</option><option value="complex">05 Painting the plane</option><option value="circles" selected>06 Circles that draw</option><option value="soap-film">07 Soap film</option><option value="butterfly">08 The butterfly</option>
- </select>
- <button id="mSide">Side by side</button><button id="mSwap">Flick between</button>
- <button class="sw on" id="sA">Current</button><button class="sw" id="sB">New v2</button>
+<body class="flick">
+<iframe id="fA" title="Current version"></iframe>
+<iframe id="fB" title="New version" class="hide"></iframe>
+<div class="pill" role="group" aria-label="Choose version">
+ <button id="bA" class="on">Current</button>
+ <button id="bB">New v2</button>
+ <button id="mode" title="Show both side by side">Side by side</button>
 </div>
-<div class="panes">
- <div class="pane" id="pA"><b>Current (live)</b><iframe id="fA" title="Current version"></iframe></div>
- <div class="pane" id="pB"><b>New v2 (test)</b><iframe id="fB" title="New version"></iframe></div>
-</div>
+<span class="tag" style="left:12px">Current</span><span class="tag" style="left:calc(50% + 12px)">New v2</span>
 <script>
 {
 const $=id=>document.getElementById(id);
-const load=()=>{const k=$('scene').value;$('fA').src='/living-maths/#'+k;$('fB').src='/living-maths-v2/#'+k};
-const mode=m=>{document.body.className=m;$('mSide').classList.toggle('on',m==='side');$('mSwap').classList.toggle('on',m==='swap')};
-const show=b=>{$('pA').classList.toggle('hide',b);$('pB').classList.toggle('hide',!b);$('sA').classList.toggle('on',!b);$('sB').classList.toggle('on',b)};
-$('scene').onchange=load;$('mSide').onclick=()=>mode('side');$('mSwap').onclick=()=>mode('swap');
-$('sA').onclick=()=>show(false);$('sB').onclick=()=>show(true);
-mode(innerWidth<800?'swap':'side');show(false);load();
+const v=Date.now();
+const start=location.hash||'#circles';
+$('fA').src='/living-maths/?v='+v+start;
+$('fB').src='/living-maths-v2/?v='+v+start;
+const hashOf=f=>{try{return f.contentWindow.location.hash}catch(e){return''}};
+const setHash=(f,h)=>{try{if(h&&f.contentWindow.location.hash!==h)f.contentWindow.location.hash=h}catch(e){}};
+let showB=false;
+function show(b){
+ const from=b?$('fA'):$('fB'),to=b?$('fB'):$('fA');
+ setHash(to,hashOf(from));
+ showB=b;$('fA').classList.toggle('hide',b);$('fB').classList.toggle('hide',!b);
+ $('bA').classList.toggle('on',!b);$('bB').classList.toggle('on',b);
+}
+$('bA').onclick=()=>show(false);$('bB').onclick=()=>show(true);
+$('mode').onclick=()=>{const side=document.body.classList.toggle('side');document.body.classList.toggle('flick',!side);
+ $('mode').textContent=side?'Full screen':'Side by side';$('mode').classList.toggle('on',side);
+ if(side){$('fA').classList.remove('hide');$('fB').classList.remove('hide');setHash($('fB'),hashOf($('fA')))}else show(showB)};
+setInterval(()=>{if(document.body.classList.contains('side')){const a=hashOf($('fA')),b=hashOf($('fB'));if(a&&a!==b&&a!==window._la){window._la=a;setHash($('fB'),a)}}},500);
 }
 </script>
 </body>
