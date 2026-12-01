@@ -132,6 +132,91 @@
   </div>
 </section>
 
+<section class="sec viz-band" aria-labelledby="viz-h">
+  <style>
+  .viz-band{background:radial-gradient(120% 90% at 70% 40%,#132d6b 0%,#071637 62%);color:#eaf1ff}
+  .viz-band .try h2{color:#fff}
+  .viz-band .try p{color:rgba(234,241,255,.82)}
+  .viz-band .try li{color:#eaf1ff}
+  .viz-band .try li svg{color:var(--gold2)}
+  .viz-demo{margin:0;border-radius:20px;border:1px solid rgba(234,241,255,.16);background:rgba(4,11,31,.55);box-shadow:0 30px 60px -30px rgba(0,0,0,.6);overflow:hidden}
+  .viz-demo .vh{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 20px 0}
+  .viz-demo h3{margin:0;font-size:19px;font-weight:800;color:#fff}
+  .viz-demo .level{background:rgba(240,205,98,.14);color:var(--gold2)}
+  .viz-demo canvas{display:block;width:100%;height:300px;touch-action:pan-y;cursor:grab}
+  .viz-read{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:0 20px 18px;font-variant-numeric:tabular-nums}
+  .viz-read div{background:rgba(234,241,255,.06);border-radius:10px;padding:8px 10px}
+  .viz-read span{display:block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:rgba(234,241,255,.6)}
+  .viz-read b{font-size:18px;color:#fff}
+  .viz-read .s b{color:var(--gold2)}.viz-read .c b{color:#7fb2ff}
+  .viz-band .btn{margin-top:26px}
+  @media(max-width:600px){.viz-demo canvas{height:240px}.viz-read{padding:0 14px 14px}.viz-demo .vh{padding:14px 14px 0}}
+  </style>
+  <div class="wrap try">
+    <div>
+      <h2 id="viz-h">See the maths move</h2>
+      <p>Some ideas only click when you can see them. Grab the point and drag it round the circle: its height is sin&nbsp;θ, its sideways shift is cos&nbsp;θ, and the waves draw themselves as you go.</p>
+      <ul>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Hands-on visuals for GCSE, A-level and Further Maths</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Drag, pinch and play on your phone or computer</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Complex topics made clear, from trigonometry to matrices</li>
+      </ul>
+      <a class="btn btn-gold" href="living-maths/">Explore interactive maths</a>
+    </div>
+    <figure class="viz-demo">
+      <div class="vh"><h3>The sine machine</h3><span class="level">GCSE</span></div>
+      <canvas id="vizc" aria-label="Interactive unit circle: drag the point to change the angle"></canvas>
+      <div class="viz-read" aria-live="off"><div><span>Angle θ</span><b id="vz-t">0°</b></div><div class="s"><span>sin θ</span><b id="vz-s">0</b></div><div class="c"><span>cos θ</span><b id="vz-c">1</b></div></div>
+    </figure>
+  </div>
+  <script>
+  {
+  const cv=document.getElementById('vizc'),g=cv.getContext('2d'),T2=Math.PI*2,GD='#f0cd62',CY='#7fb2ff';
+  let W=0,H=0,th=0.6,hold=0,drag=false,vis=true,last=performance.now(),geo=null;
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function size(){const d=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0)}
+  new ResizeObserver(size).observe(cv);size();
+  new IntersectionObserver(e=>{vis=e[0].isIntersecting}).observe(cv);
+  const glow=(f,c,b)=>{g.save();g.shadowColor=c;g.shadowBlur=b;f();g.restore()};
+  function draw(){
+   g.clearRect(0,0,W,H);
+   const r=Math.min(H*.36,W*.18),cx=r*1.35+14,cy=H/2,gx=cx+r*1.55,gw=W-gx-16;geo={cx,cy,r,gx,gw};
+   g.lineWidth=1;g.strokeStyle='rgba(234,241,255,.14)';
+   for(let x=0;x<W;x+=24){g.beginPath();g.moveTo(x,0);g.lineTo(x,H);g.stroke()}
+   for(let y=cy%24;y<H;y+=24){g.beginPath();g.moveTo(0,y);g.lineTo(W,y);g.stroke()}
+   g.strokeStyle='rgba(234,241,255,.35)';g.beginPath();g.moveTo(cx-r*1.25,cy);g.lineTo(gx+gw,cy);g.moveTo(cx,cy-r*1.25);g.lineTo(cx,cy+r*1.25);g.stroke();
+   g.beginPath();g.arc(cx,cy,r,0,T2);g.strokeStyle='rgba(234,241,255,.6)';g.lineWidth=1.5;g.stroke();
+   const px=cx+r*Math.cos(th),py=cy-r*Math.sin(th);
+   g.beginPath();g.arc(cx,cy,r*.24,0,-th,true);g.strokeStyle=GD;g.lineWidth=1.3;g.stroke();
+   g.beginPath();g.moveTo(cx,cy);g.lineTo(px,py);g.strokeStyle='#eaf1ff';g.lineWidth=1.8;g.stroke();
+   glow(()=>{g.beginPath();g.moveTo(cx,py);g.lineTo(px,py);g.strokeStyle=CY;g.lineWidth=2.6;g.stroke()},CY,10);
+   glow(()=>{g.beginPath();g.moveTo(px,cy);g.lineTo(px,py);g.strokeStyle=GD;g.lineWidth=2.6;g.stroke()},GD,10);
+   g.beginPath();for(let i=0;i<=120;i++){const a=i/120*T2;g.lineTo(gx+a/T2*gw,cy-r*Math.sin(a))}g.strokeStyle='rgba(240,205,98,.2)';g.lineWidth=1.5;g.stroke();
+   g.beginPath();for(let i=0;i<=120;i++){const a=i/120*T2;g.lineTo(gx+a/T2*gw,cy-r*Math.cos(a))}g.strokeStyle='rgba(127,178,255,.16)';g.stroke();
+   glow(()=>{g.beginPath();for(let i=0;i<=120;i++){const a=i/120*th;g.lineTo(gx+a/T2*gw,cy-r*Math.sin(a))}g.strokeStyle=GD;g.lineWidth=2.6;g.stroke()},GD,12);
+   glow(()=>{g.beginPath();for(let i=0;i<=120;i++){const a=i/120*th;g.lineTo(gx+a/T2*gw,cy-r*Math.cos(a))}g.strokeStyle=CY;g.lineWidth=2;g.stroke()},CY,10);
+   const qx=gx+th/T2*gw;g.setLineDash([3,4]);g.beginPath();g.moveTo(px,py);g.lineTo(qx,py);g.strokeStyle='rgba(240,205,98,.55)';g.lineWidth=1;g.stroke();g.setLineDash([]);
+   g.beginPath();g.arc(qx,py,4.5,0,T2);g.fillStyle=GD;g.fill();g.beginPath();g.arc(qx,cy-r*Math.cos(th),4,0,T2);g.fillStyle=CY;g.fill();
+   glow(()=>{g.beginPath();g.arc(px,py,drag?9:7,0,T2);g.fillStyle='#fff';g.fill()},GD,16);
+   g.font='600 12px "Plus Jakarta Sans",sans-serif';g.fillStyle=GD;g.textAlign='right';g.fillText('sin θ',W-16,cy-r-10);g.fillStyle=CY;g.fillText('cos θ',W-16,cy-r+8);
+   if(!drag&&hold<=0){g.fillStyle='rgba(234,241,255,.55)';g.textAlign='left';g.fillText('drag the point',cx-r,H-12)}
+   document.getElementById('vz-t').textContent=(th*180/Math.PI).toFixed(0)+'°';
+   const f=v=>(Math.abs(v)<5e-3?0:v).toFixed(2);
+   document.getElementById('vz-s').textContent=f(Math.sin(th));document.getElementById('vz-c').textContent=f(Math.cos(th));
+  }
+  function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;
+   if(vis){if(hold>0)hold-=dt;else if(!drag&&!reduce)th=(th+dt*.6)%T2;draw()}
+   requestAnimationFrame(loop)}
+  const pos=e=>{const b=cv.getBoundingClientRect();return[e.clientX-b.left,e.clientY-b.top]};
+  const setTh=([x,y])=>{if(x>geo.gx){th=Math.max(0,Math.min(T2-1e-3,(x-geo.gx)/geo.gw*T2))}else{th=(Math.atan2(geo.cy-y,x-geo.cx)+T2)%T2}};
+  cv.addEventListener('pointerdown',e=>{drag=true;cv.setPointerCapture(e.pointerId);setTh(pos(e))});
+  cv.addEventListener('pointermove',e=>{if(drag)setTh(pos(e))});
+  const up=()=>{if(drag){drag=false;hold=2}};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+  requestAnimationFrame(loop);
+  }
+  </script>
+</section>
+
 <section class="sec tint">
   <div class="wrap">
     <div class="sh"><div><h2>Why learn with me</h2></div></div>
