@@ -124,7 +124,7 @@ PAGES.append(dict(
 
 <h2>2. Our lessons</h2>
 <ul>
-<li><strong>One-to-one lessons</strong> take place online on Zoom or in person in Kensington, subject to availability.</li>
+<li><strong>One-to-one lessons</strong> take place online on Zoom, or in person in Notting Hill, subject to availability.</li>
 <li><strong>Group classes</strong> are small online classes on Zoom, run as courses of weekly sessions.</li>
 </ul>
 <p>We will teach with reasonable care and skill and tailor lessons to the student's course and exam board. Progress depends on many things, including the student's own work, so we cannot guarantee any particular grade or exam result.</p>
