@@ -16,7 +16,7 @@ window.MT_CONFIG = window.MT_CONFIG || {
   const page = document.body.dataset.account;
 
   const COURSES = [
-    ["GCSE Maths", [["edexcel-gcse-maths-question-packs", "Edexcel (1MA1)"], ["aqa-gcse-maths-question-packs", "AQA (8300)"], ["ocr-gcse-maths-question-packs", "OCR (J560)"], ["wjec-gcse-maths-numeracy-question-packs", "WJEC Maths and Numeracy (3320QD)"]]],
+    ["GCSE Maths", [["edexcel-gcse-maths-question-packs", "Edexcel (1MA1)"], ["aqa-gcse-maths-question-packs", "AQA (8300)"], ["ocr-gcse-maths-question-packs", "OCR (J560)"], ["eduqas-gcse-maths-question-packs", "Eduqas (C300)"], ["wjec-gcse-maths-numeracy-question-packs", "WJEC Maths and Numeracy (3320QD)"]]],
     ["GCSE Further Maths", [["aqa-level-2-further-maths-question-packs", "AQA Level 2 Further Maths (8365)"], ["edexcel-level-2-extended-maths-question-packs", "Edexcel Level 2 Extended Maths (7M20)"], ["ocr-additional-maths-question-packs", "OCR Additional Maths (6993)"]]],
     ["A-level Maths", [["edexcel-a-level-maths-question-packs", "Edexcel (9MA0)"], ["aqa-a-level-maths-question-packs", "AQA (7357)"], ["ocr-a-level-maths-question-packs", "OCR A (H240)"], ["ocr-mei-a-level-maths-question-packs", "OCR B MEI (H640)"], ["wjec-a-level-maths-question-packs", "WJEC (1300)"]]],
     ["A-level Further Maths", [["edexcel-a-level-further-maths-question-packs", "Edexcel (9FM0)"], ["aqa-a-level-further-maths-question-packs", "AQA (7367)"], ["ocr-a-level-further-maths-question-packs", "OCR A (H245)"], ["ocr-mei-a-level-further-maths-question-packs", "OCR B MEI (H645)"], ["wjec-a-level-further-maths-question-packs", "WJEC (1305)"]]],
