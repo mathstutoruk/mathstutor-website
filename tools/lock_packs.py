@@ -10,9 +10,9 @@ so the site never links to a file that is not there.
   file names under "file" but have no public "q"/"a" links.
 - Each course page shows download links for free topics and a "Members only"
   button for the rest. The HTML topic list must be in the same order as packs.json.
-Members-only PDFs are NOT kept in this public repository. They live in the private
-repository mathstutoruk/mathstutor-packs (and, once accounts are live, in a private
-Supabase storage bucket served only to signed-in members).
+Members-only PDFs are NOT kept in this public repository. Until they are moved to private
+storage (e.g. a private Supabase bucket), the only copies are in this repository's git history:
+restore one with  git show 472f1b6^:packs/<file>-questions.pdf > packs/<file>-questions.pdf
 """
 import html as H
 import json
