@@ -3,7 +3,8 @@
 Run from the repository root:  python3 tools/lock_packs.py
 
 Rule: the first topic of each section, and of each group of related topics within a section (GROUP_STARTS),
-is free; every other topic is members only.
+is free; every other topic is members only. A group (or section) with only one topic is not freed, so every
+group has at least one free and one members-only topic.
 A first topic only goes free once both of its PDFs are in packs/ (packs/<file>-questions.pdf and
 packs/<file>-answers.pdf). Until then it stays members only and is listed as "waiting" when this runs,
 so the site never links to a file that is not there.
@@ -35,43 +36,44 @@ LOCK_HTML = ('<div class="pack-downloads pack-locked">\n'
 # and the first topic of every group is free (as well as the first topic of every section).
 # Use "Section heading|Topic title" where a title appears in more than one section.
 _AL_PURE = {"Mathematical Proof", "Quadratics", "Straight Lines and Circles", "Binomial Expansion", "Trigonometry",
-            "Exponentials and Logarithms", "Differentiation", "Integration and Area", "Vectors in Two and Three Dimensions"}
+            "Differentiation", "Integration and Area"}
 _AL_STATS = {"Probability and Conditional Events", "The Normal Distribution"}
-_AL_MECH = {"Forces and Connected Particles", "Moments and Equilibrium"}
-_GCSE = {"Expressions and Formulae", "Ratio, Proportion and Units", "Angles, Shapes and Constructions",
-         "Probability and Sample Spaces", "Data, Averages and Charts",
-         "Algebra and Graphs", "Geometry and Measures", "Surds, Indices and Recurring Decimals",
-         "Rearranging, Proof and Functions", "Bounds, Compound Measures and Rates",
+_AL_MECH = {"Forces and Connected Particles"}
+_GCSE = {"Expressions and Formulae", "Ratio, Proportion and Units", "Perimeter, Area, Volume and Elevations",
+         "Probability and Sample Spaces", "Functions and Graphical Solutions",
+         "Surds, Indices and Recurring Decimals", "Nonlinear Graphs and Graph Transformations",
          "Circle Theorems and Circle Equations", "Conditional Probability and Venn Diagrams"}
-_FM_PURE = {"Complex Number Arithmetic", "Matrix Arithmetic and Transformations", "Polynomial Roots and Finite Sums",
-            "Rational Functions and Inequalities", "Further Calculus", "Further Vectors", "Polar Coordinates",
-            "Hyperbolic Functions", "First and Second Order Differential Equations"}
-_FM_MECH = {"Momentum and Impulse", "Work, Energy, Power and Elasticity", "Centres of Mass"}
+_FM_PURE = {"Argand Diagrams and Loci", "Matrix Arithmetic and Transformations", "Polynomial Roots and Finite Sums",
+            "Further Calculus", "First and Second Order Differential Equations"}
+_FM_MECH = {"Work, Energy, Power and Elasticity", "Centres of Mass"}
 GROUP_STARTS = {
     "aqa-a-level-maths-question-packs": _AL_PURE | _AL_STATS | _AL_MECH,
     "ocr-a-level-maths-question-packs": _AL_PURE | _AL_STATS | _AL_MECH,
     "ocr-mei-a-level-maths-question-packs": _AL_PURE | _AL_STATS | _AL_MECH,
-    "edexcel-a-level-maths-question-packs": {"Trigonometry", "Differentiation", "Proof, Indices and Surds",
-        "Straight Lines and Circles", "Binomial Expansion", "Integration and Area",
-        "Sequences, Series and General Binomial Expansion", "Radians and Advanced Trigonometry",
-        "Advanced Differentiation"},
+    "edexcel-a-level-maths-question-packs": {"Differentiation", "Straight Lines and Circles", "Binomial Expansion",
+        "Integration and Area", "Radians and Advanced Trigonometry", "Advanced Differentiation"},
     "aqa-gcse-maths-question-packs": _GCSE,
     "edexcel-gcse-maths-question-packs": _GCSE,
     "ocr-gcse-maths-question-packs": _GCSE,
     "eduqas-gcse-maths-question-packs": _GCSE,
-    "aqa-a-level-further-maths-question-packs": _FM_PURE | _FM_MECH | {"Continuous and Mixed Random Variables",
-        "One-sample t Tests", "Linear Programming and Simplex", "Zero-sum Games"},
-    "ocr-a-level-further-maths-question-packs": _FM_PURE | _FM_MECH | {"Geometric Distribution",
-        "Continuous Random Variables", "Normal Tests and Confidence Intervals", "Chi-squared Tests for Association",
-        "Sign and Wilcoxon Tests", "Graph Theory", "Network Algorithms", "Graphical Linear Programming",
-        "Binary Operations and Groups", "Vector Products and Triple Products"},
-    "ocr-mei-a-level-further-maths-question-packs": _FM_PURE | {"Work, Energy and Power", "Momentum and Impulse",
+    "aqa-a-level-further-maths-question-packs": _FM_PURE | _FM_MECH | {"Rational Functions and Inequalities",
+        "Further Vectors", "Continuous and Mixed Random Variables", "One-sample t Tests",
+        "Linear Programming and Simplex", "Zero-sum Games"},
+    "ocr-a-level-further-maths-question-packs": _FM_PURE | _FM_MECH | {"Polar Coordinates", "Geometric Distribution",
+        "Continuous Random Variables", "Chi-squared Tests for Association", "Sign and Wilcoxon Tests",
+        "Network Algorithms", "Graphical Linear Programming", "Vector Products and Triple Products"},
+    "ocr-mei-a-level-further-maths-question-packs": _FM_PURE | {"Polar Coordinates", "Momentum and Impulse",
         "Circular Motion", "Centres of Mass by Integration", "Geometric Distribution",
         "Correlation and Linear Regression", "Continuous Random Variables", "Confidence Intervals and Paired Data"},
     "edexcel-a-level-further-maths-question-packs": {"Complex Powers and Roots", "Core Pure|Further Calculus",
-        "Polar Coordinates", "Differential Equations"},
-    "edexcel-level-2-extended-maths-question-packs": {"Coordinate Geometry", "Indices and Surds", "Circle Theorems",
-        "Sets and Conditional Probability"},
+        "Polar Coordinates", "Conic Sections: Ellipses and Hyperbolas", "The t-Formulae", "Methods in Calculus",
+        "Reducible Differential Equations", "Further Complex Numbers", "Further Matrix Algebra",
+        "Geometric and Negative Binomial Distributions", "Central Limit Theorem", "Probability Generating Functions",
+        "Continuous Distributions", "Estimators and Confidence Intervals", "Elastic Strings and Springs",
+        "Elastic Collisions in Two Dimensions", "Further Centres of Mass", "Further Kinematics",
+        "Minimum Spanning Trees and Shortest Paths", "The Travelling Salesman Problem", "Linear Programming",
+        "Flows in Networks", "Game Theory", "Decision Analysis"},
+    "edexcel-level-2-extended-maths-question-packs": {"Indices and Surds", "Circle Theorems"},
 }
 
 
@@ -89,11 +91,15 @@ def main():
     for page, course in data.items():
         flags = []
         for sec in course["sections"]:
+            gs = GROUP_STARTS.get(page, ())
+            starts = [i == 0 or t["t"] in gs or f"{sec['h']}|{t['t']}" in gs for i, t in enumerate(sec["topics"])]
+            # Every group must keep at least one members-only topic: a group of one is not freed.
+            n = len(starts)
+            starts = [s and i + 1 < n and not starts[i + 1] for i, s in enumerate(starts)]
             for i, t in enumerate(sec["topics"]):
                 if "file" not in t:
                     t["file"] = slug_of(t.get("q") or t.get("a"))
-                gs = GROUP_STARTS.get(page, ())
-                start = i == 0 or t["t"] in gs or f"{sec['h']}|{t['t']}" in gs
+                start = starts[i]
                 free = start and public(t["file"])
                 if start and not free:
                     waiting.append(f"{page}: {t['t']} ({t['file']})")
