@@ -14,12 +14,11 @@ FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">\n'
          '<link rel="stylesheet" href="assets/site.css?v=4">\n'
          '<link rel="icon" href="images/home/logo.webp" type="image/webp">')
 
-NAV = [("index.html#lessons", "Lessons", "lessons"),
-       ("group-classes.html", "Group classes", "group"),
-       ("question-packs.html", "Question packs", "packs"),
-       ("articles.html", "Articles", "articles"),
+NAV = [("index.html", "Home", "home"),
        ("bio.html", "About", "about"),
-       ("login.html", "Log in", "login")]
+       ("resources.html", "Resources", "resources"),
+       ("articles.html", "Blog", "blog"),
+       ("contact.html", "Contact", "contact")]
 
 BURGER = ('<svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true">'
           '<path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>')
@@ -32,20 +31,20 @@ def header(active):
             cur = ' aria-current="page"' if key == active else ''
             out.append(f'<a href="{href}"{cur}>{label}</a>')
         return out
-    cur = ' aria-current="page"' if active == "contact" else ''
+    cur = ' aria-current="page"' if active == "login" else ''
     return f'''<a class="skip" href="#mainContent">Skip to content</a>
 <header class="head">
   <div class="wrap head-row">
     <a class="brand" href="index.html" aria-label="mathstutor home"><img src="images/home/logo.webp" alt="" width="64" height="64"><span class="word">maths<b>tutor</b></span></a>
     <nav class="nav" aria-label="Main">
       {chr(10).join("      " + l for l in links()).strip()}
-      <a class="btn btn-gold" href="contact.html"{cur}>Get in touch</a>
+      <a class="btn btn-gold" href="login.html"{cur}>Register / Login</a>
     </nav>
     <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mnav">{BURGER}</button>
   </div>
   <nav class="wrap mnav" id="mnav" aria-label="Mobile">
     {"".join(links())}
-    <a class="btn btn-gold" href="contact.html">Get in touch</a>
+    <a class="btn btn-gold" href="login.html"{cur}>Register / Login</a>
   </nav>
 </header>'''
 
@@ -55,7 +54,7 @@ FOOTER = '''<footer class="foot">
     <div class="fg">
       <div><a class="brand" href="index.html" aria-label="mathstutor home"><img src="images/home/logo.webp" alt="" width="64" height="64"><span class="word">maths<b>tutor</b></span></a><p>GCSE and A-level Maths tuition with Surinder Sangha. Online and in Notting Hill.</p></div>
       <div><h4>Lessons</h4><ul><li><a href="contact.html">One-to-one</a></li><li><a href="group-classes.html">Group classes</a></li><li><a href="contact.html">Book a lesson</a></li></ul></div>
-      <div><h4>Resources</h4><ul><li><a href="question-packs.html">Question packs</a></li><li><a href="articles.html">Articles</a></li><li><a href="maths-revision-plan.html">Revision plan</a></li></ul></div>
+      <div><h4>Resources</h4><ul><li><a href="resources.html">All resources</a></li><li><a href="question-packs.html">Question packs</a></li><li><a href="articles.html">Blog</a></li><li><a href="maths-revision-plan.html">Revision plan</a></li></ul></div>
       <div><h4>About</h4><ul><li><a href="bio.html">About me</a></li><li><a href="contact.html">Contact</a></li></ul></div>
     </div>
     <nav class="legal-links" aria-label="Legal and policies"><a href="privacy-notice.html">Privacy notice</a> <span class="sep" aria-hidden="true">|</span> <a href="website-terms-of-use.html">Website terms of use</a> <span class="sep" aria-hidden="true">|</span> <a href="tuition-terms-and-conditions.html">Tuition terms and conditions</a> <span class="sep" aria-hidden="true">|</span> <a href="safeguarding-and-student-code-of-conduct.html">Safeguarding and code of conduct</a> <span class="sep" aria-hidden="true">|</span> <a href="cookie-policy.html">Cookies</a> <span class="sep" aria-hidden="true">|</span> <a href="childrens-privacy-notice.html">Children's privacy notice</a></nav>

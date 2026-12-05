@@ -10,7 +10,7 @@ packs/<file>-answers.pdf). Until then it stays members only and is listed as "wa
 so the site never links to a file that is not there.
 - assets/packs.json gets "free": true/false on every topic. Locked topics keep their
   file names under "file" but have no public "q"/"a" links.
-- Each course page shows download links for free topics and a "Members only"
+- Each course page shows download links for free topics and a "Register / Login"
   button for the rest. The HTML topic list must be in the same order as packs.json.
 Members-only PDFs are NOT kept in this public repository. Until they are moved to private
 storage (e.g. a private Supabase bucket), the only copies are in this repository's git history:
@@ -28,7 +28,7 @@ FREE_HTML = ('<div class="pack-downloads">\n'
              '              <a href="packs/{file}-answers.pdf" download aria-label="Download {title} worked solutions (PDF)">Worked solutions (PDF)</a>\n'
              '            </div>')
 LOCK_HTML = ('<div class="pack-downloads pack-locked">\n'
-             '              <a class="btn-members" href="login.html?next=packs" aria-label="Members only: log in to download {title}">Members only</a>\n'
+             '              <a class="btn-members" href="login.html?next=packs" aria-label="Register or log in to download {title}">Register / Login</a>\n'
              '            </div>')
 
 
