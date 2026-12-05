@@ -5,8 +5,8 @@
  * See docs/accounts-setup.md for how to switch real accounts on.
  */
 window.MT_CONFIG = window.MT_CONFIG || {
-  SUPABASE_URL: "",       // e.g. https://abcd1234.supabase.co
-  SUPABASE_ANON_KEY: "",  // the "anon public" key, never the service role key
+  SUPABASE_URL: "https://qudoetmnafvpheqpnjpe.supabase.co",
+  SUPABASE_ANON_KEY: "sb_publishable__LINSWDn_dEipDm3z_PkYw_osnoZ1Wb",  // publishable key (safe to be public); never the secret/service role key
 };
 
 (() => {

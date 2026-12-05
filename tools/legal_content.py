@@ -42,7 +42,7 @@ PAGES.append(dict(
 <h2>Who we share it with</h2>
 <p>We never sell personal information. We share it only with services that help us run the business, under contracts that require them to protect it:</p>
 <ul>
-<li>Supabase, which runs student and parent accounts (data stored in London).</li>
+<li>Supabase, which runs student and parent accounts (data stored in Ireland, in the EU).</li>
 <li>Formspree, which delivers messages sent through our contact form.</li>
 <li>Zoom, which we use for online lessons.</li>
 <li>GitHub, which hosts this website, and Google Fonts, which supplies the site's typeface.</li>
