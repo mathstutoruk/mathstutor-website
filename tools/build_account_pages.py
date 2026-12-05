@@ -5,7 +5,7 @@ import sys
 sys.path.insert(0, "tools")
 from build_pages import page
 
-SCRIPT = '<script src="assets/account.js" defer></script>'
+SCRIPT = '<script src="assets/account.js?v=2" defer></script>'
 
 REGISTER = '''<main id="mainContent" class="acct">
   <div class="wrap acct-grid">
