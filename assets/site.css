@@ -578,3 +578,21 @@ a.pkg-tile:hover{border-color:var(--navy)}
 .thumb.art .tag{font-size:13px;letter-spacing:0}
 .one-tutor .ticks{grid-template-columns:1fr;gap:14px}.one-tutor .ticks li{font-weight:500;color:var(--muted);font-size:16px}
 .hero h1 span{font-size:.44em;line-height:1.3;margin-top:16px}.thumb.t3 .tag{background:var(--navy);color:#fff}
+/* one-teacher band: photo as background; bottom third is always solid navy so the forearms never show */
+.tutor-band{position:relative;background:var(--deep,#0b1f4b);color:#fff;overflow:hidden}
+.tb-media{position:relative;aspect-ratio:1125/738;max-height:760px;width:100%}
+.tb-media img{width:100%;height:100%;object-fit:cover;object-position:50% 0}
+.tb-shade{position:absolute;inset:0;background:linear-gradient(to top,var(--deep,#0b1f4b) 0,var(--deep,#0b1f4b) 36%,rgba(7,22,55,.8) 46%,rgba(7,22,55,0) 62%)}
+.tb-text{position:absolute;left:0;right:0;bottom:0;padding:0 0 44px}
+.tb-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:end}
+.tutor-band h2{font-size:clamp(28px,3.4vw,42px);font-weight:800;line-height:1.1;color:#fff;margin:0 0 14px}
+.tutor-band p{margin:0;color:#d5dcec;font-size:17px;max-width:34em}
+.tutor-band ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.tutor-band li{display:flex;gap:10px;align-items:flex-start;color:#d5dcec;font-size:15.5px}
+.tutor-band li b{color:#fff}
+.tutor-band li svg{width:20px;height:20px;color:var(--gold);flex:none;margin-top:2px}
+@media (max-width:900px){
+  .tb-text{position:relative;padding:0 0 40px;margin-top:-19vw}
+  .tb-grid{grid-template-columns:1fr;gap:20px}
+  .tb-shade{background:linear-gradient(to top,var(--deep,#0b1f4b) 0,var(--deep,#0b1f4b) 36%,rgba(7,22,55,0) 60%)}
+}
