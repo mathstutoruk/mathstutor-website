@@ -87,3 +87,10 @@ revoke all on function public.link_child(text) from public, anon;
 revoke all on function public.my_children() from public, anon;
 grant execute on function public.link_child(text) to authenticated;
 grant execute on function public.my_children() to authenticated;
+
+-- Table access: newer Supabase projects don't grant this automatically.
+-- Logged-in users can read only what the row-level security above allows;
+-- visitors who aren't logged in get nothing.
+grant select on public.profiles, public.parent_links to authenticated;
+revoke all on public.profiles, public.parent_links from anon;
+revoke truncate, references, trigger on public.profiles, public.parent_links from authenticated;
