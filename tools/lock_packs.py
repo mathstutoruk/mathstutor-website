@@ -73,6 +73,15 @@ GROUP_STARTS = {
         "Elastic Collisions in Two Dimensions", "Further Centres of Mass", "Further Kinematics",
         "Minimum Spanning Trees and Shortest Paths", "The Travelling Salesman Problem", "Linear Programming",
         "Flows in Networks", "Game Theory", "Decision Analysis"},
+    "wjec-gcse-maths-numeracy-question-packs": {"Indices and Standard Form", "Calculating with Confidence",
+        "Interpreting and Presenting Information", "Sequences", "Angle Facts", "Perimeter, Area and Volume",
+        "Symmetry and Transformations", "Probability of a Single Event"},
+    "wjec-a-level-maths-question-packs": {"Coordinate Geometry: Lines and Circles", "Trigonometry", "Differentiation",
+        "Probability", "Parametric Equations", "Further Trigonometry", "Further Integration",
+        "Friction, Inclined Planes and Connected Particles"},
+    "wjec-a-level-further-maths-question-packs": {"Matrices and Transformations", "Correlation and Regression",
+        "Circular Motion", "3×3 Matrices and Linear Systems", "Further Calculus", "Hyperbolic Functions",
+        "Hypothesis Tests", "Centres of Mass"},
     "edexcel-level-2-extended-maths-question-packs": {"Indices and Surds", "Circle Theorems"},
 }
 
