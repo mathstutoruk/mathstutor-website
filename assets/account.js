@@ -47,7 +47,7 @@ window.MT_CONFIG = window.MT_CONFIG || {
   const ready = new Promise(resolve => {
     if (!LIVE) return resolve();
     const s = document.createElement("script");
-    s.src = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js";
+    s.src = "assets/vendor/supabase.js?v=2.45.4";
     s.onload = () => { sb = window.supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY); resolve(); };
     s.onerror = () => resolve();
     document.head.appendChild(s);
