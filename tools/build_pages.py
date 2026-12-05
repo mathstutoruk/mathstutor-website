@@ -11,7 +11,7 @@ import re
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">\n'
          '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
          '<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">\n'
-         '<link rel="stylesheet" href="assets/site.css?v=5">\n'
+         '<link rel="stylesheet" href="assets/site.css?v=6">\n'
          '<link rel="icon" href="images/home/logo.webp" type="image/webp">')
 
 NAV = [("index.html", "Home", "home"),
