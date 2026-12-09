@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>GCSE &amp; A-level Maths: free resources and live classes | mathstutor.co.uk</title>
+<meta name="description" content="Free GCSE and A-level Maths workbooks, worked solutions and interactive lessons, plus weekly live online classes with Surinder Sangha.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=6">
+<link rel="icon" href="images/home/logo.webp" type="image/webp">
+<style>
+/* hub-style homepage (test) */
+.hero-grid{grid-template-columns:1fr 1.05fr}
+.hero h1{font-size:clamp(36px,4.8vw,58px)}
+.hero-stats{display:flex;flex-wrap:wrap;gap:28px;margin-top:34px}
+.hero-stats b{display:block;font-size:28px;font-weight:800;color:var(--navy);line-height:1.1}
+.hero-stats span{font-size:14px;color:var(--muted)}
+
+.live-photo{position:relative;container-type:inline-size;border-radius:22px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(7,22,55,.55);margin:0}
+.live-photo img{display:block;width:100%;height:auto}
+.live-badge{position:absolute;left:51.1%;bottom:0;width:43.6%;aspect-ratio:2/1;transform:translateX(-50%);text-decoration:none;color:#fff;overflow:hidden}
+.live-badge .dome{position:absolute;inset:0;border-radius:999px 999px 0 0;background:radial-gradient(120% 100% at 50% 100%,#17377f 0%,var(--navy) 55%,var(--deep) 100%);border:.7cqw solid var(--gold);border-bottom:0;box-shadow:0 -1cqw 4cqw rgba(7,22,55,.45);transform-origin:50% 100%;transform:scale(0);animation:rise .9s cubic-bezier(.2,.9,.25,1.15) .35s forwards}
+.live-badge svg.ring{position:absolute;left:0;top:0;width:100%;height:200%;opacity:0;animation:fade .6s ease 1.1s forwards}
+.live-badge svg.ring g{transform-origin:50% 50%;animation:spin 18s linear infinite}
+.live-badge text{font:800 13.5px var(--f);letter-spacing:2px;fill:var(--gold2);text-transform:uppercase}
+.live-badge .inner{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:66%;height:66%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:7%;text-align:center;opacity:0;animation:pop .6s ease 1.25s forwards}
+.live-badge .on{display:inline-flex;align-items:center;gap:.8cqw;font-weight:800;font-size:1.55cqw;letter-spacing:.25em;color:#fff;background:rgba(224,68,58,.18);border:1px solid rgba(224,68,58,.55);border-radius:99px;padding:.35cqw 1.1cqw}
+.live-badge .on i{width:1.1cqw;height:1.1cqw;border-radius:50%;background:#e0443a;animation:pulse 1.6s ease-out infinite}
+.live-badge b{display:block;font-size:3.3cqw;line-height:1.05;font-weight:800;margin:.9cqw 0 .5cqw}
+.live-badge .go2{font-size:1.6cqw;font-weight:700;color:var(--gold2)}
+.live-badge:focus-visible{outline:3px solid var(--gold2);outline-offset:-3px}
+@keyframes rise{to{transform:scale(1)}}@keyframes fade{to{opacity:1}}
+@keyframes pop{from{opacity:0;transform:translate(-50%,12%)}to{opacity:1;transform:translate(-50%,0)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(224,68,58,.7)}70%{box-shadow:0 0 0 1.2cqw rgba(224,68,58,0)}100%{box-shadow:0 0 0 0 rgba(224,68,58,0)}}
+
+.launch{background:var(--navy);color:#fff}
+.launch .wrap{display:grid;grid-template-columns:1.4fr 1fr;gap:32px;align-items:center;padding:44px 0}
+.launch h2{font-size:clamp(26px,3vw,36px);font-weight:800}
+.launch p{color:#c3cde2;margin-top:10px}
+.launch ul{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:8px}
+.launch li{display:flex;gap:10px;align-items:flex-start}
+.launch li svg{width:20px;height:20px;color:var(--gold2);flex:none;margin-top:3px}
+.launch .side{justify-self:end;text-align:center}
+.launch .side small{display:block;margin-top:10px;color:#c3cde2;font-size:13px}
+
+.free{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.free .thumb.art{display:grid;place-items:center;font-size:44px;font-weight:800;color:var(--gold2);background:radial-gradient(120% 90% at 70% 40%,#132d6b,#071637);aspect-ratio:16/10}
+
+.vals{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.vals article{background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px}
+.vals .ic{width:52px;height:52px;border-radius:14px;background:var(--sky);color:var(--navy);display:grid;place-items:center}
+.vals .ic svg{width:26px;height:26px}
+.vals h3{margin-top:18px;font-size:21px;font-weight:800;color:var(--navy)}
+.vals p{margin-top:8px;color:var(--muted)}
+
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.tabs button{min-height:44px;padding:0 18px;border-radius:22px;border:1.5px solid var(--line);background:#fff;font:700 15px var(--f);color:var(--navy);cursor:pointer}
+.tabs button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.lc{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.lc .card-b .when{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:var(--ink)}
+.lc .card-b .when svg{width:18px;height:18px;color:var(--gold)}
+.lc .tag{position:absolute;left:14px;top:14px;background:#fff;color:var(--navy);font-weight:800;font-size:12px;letter-spacing:.04em;border-radius:8px;padding:4px 10px}
+.lc .thumb{position:relative}
+.lc [hidden]{display:none}
+
+.revs2{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+@media(max-width:980px){.free{grid-template-columns:repeat(2,1fr)}.lc,.vals,.revs2{grid-template-columns:1fr 1fr}.launch .wrap{grid-template-columns:1fr}.launch .side{justify-self:start;text-align:left}}
+@media(max-width:860px){.hero-grid{grid-template-columns:1fr}}
+@media(max-width:600px){.free,.lc,.vals,.revs2{grid-template-columns:1fr}.hero-stats{gap:20px}}
+@media (prefers-reduced-motion:reduce){.live-badge .dome,.live-badge svg.ring,.live-badge .inner{animation:none;opacity:1;transform:none}.live-badge .inner{transform:translateX(-50%)}.live-badge svg.ring g,.live-badge .on i{animation:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#top">Skip to content</a>
+
+<header class="head">
+  <div class="wrap head-row">
+    <a class="brand" href="index.html" aria-label="mathstutor home"><img src="images/home/logo.webp" alt="" width="64" height="64"><span class="word">maths<b>tutor</b></span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html" aria-current="page">Home</a><a href="bio.html">About</a><a href="resources.html">Resources</a><a href="articles.html">Blog</a><a href="contact.html">Contact</a>
+      <a class="btn btn-gold" href="login.html">Register / Login</a>
+    </nav>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mnav"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg></button>
+  </div>
+  <nav class="wrap mnav" id="mnav" aria-label="Mobile">
+    <a href="index.html" aria-current="page">Home</a><a href="bio.html">About</a><a href="resources.html">Resources</a><a href="articles.html">Blog</a><a href="contact.html">Contact</a>
+    <a class="btn btn-gold" href="login.html">Register / Login</a>
+  </nav>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="pill"><i>✓</i>Full-time maths tutor</span>
+      <h1>GCSE and A-level Maths, explained clearly<span>Free workbooks, worked solutions and weekly live classes with Surinder.</span></h1>
+      <div class="cta">
+        <a class="btn btn-navy" href="#free-resources">Free resources</a>
+        <a class="btn btn-gold" href="#live-classes">View live classes</a>
+      </div>
+      <div class="hero-stats">
+        <div><b>14+ years</b><span>of maths tuition</span></div>
+        <div><b>12,000+</b><span>hours of one-to-one lessons</span></div>
+        <div><b>16 courses</b><span>GCSE, A-level and IB</span></div>
+      </div>
+    </div>
+    <figure class="live-photo">
+      <img src="images/home/teaching-live.webp" alt="Surinder going through a question with a student" width="1125" height="738">
+      <a class="live-badge" href="#live-classes" aria-label="Live lessons: check them out">
+        <span class="dome"></span>
+        <svg class="ring" viewBox="0 0 300 300" aria-hidden="true">
+          <defs><path id="circ" d="M150,150 m-128,0 a128,128 0 1,1 256,0 a128,128 0 1,1 -256,0"/></defs>
+          <g><text><textPath href="#circ" textLength="800" lengthAdjust="spacing">Live lessons • Check it out • Live lessons • Check it out • Live lessons • Check it out •</textPath></text></g>
+        </svg>
+        <span class="inner"><span class="on"><i></i>LIVE</span><b>Live lessons</b><span class="go2">Check it out →</span></span>
+      </a>
+    </figure>
+  </div>
+</section>
+
+<section class="launch" aria-labelledby="launch-h">
+  <div class="wrap">
+    <div>
+      <h2 id="launch-h">Try a live class for free</h2>
+      <p>Join a free live lesson online and see how the weekly classes work before you sign up.</p>
+      <ul>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>GCSE and A-level sessions, taught live by Surinder</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>A workbook and worked solutions for every session</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Register free to get the joining link</li>
+      </ul>
+    </div>
+    <div class="side"><a class="btn btn-gold" href="register.html?next=free-class">Join for free</a><small>Dates announced to registered students first</small></div>
+  </div>
+</section>
+
+<section class="sec" id="free-resources">
+  <div class="wrap">
+    <div class="sh"><div><h2>Free resources</h2><p>Everything here is free to use. Register to unlock more.</p></div><a class="btn btn-line" href="question-packs.html">All resources</a></div>
+    <div class="free">
+      <a class="card" href="question-packs.html">
+        <div class="thumb"><img src="lesson-02-level-two.webp" alt="" loading="lazy"></div>
+        <div class="card-b"><h3>Topic workbooks</h3><p>Printable workbooks with full worked solutions, by course and exam board.</p><span class="go">Find your course <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></div>
+      </a>
+      <a class="card" href="living-maths/">
+        <div class="thumb art" aria-hidden="true">∿</div>
+        <div class="card-b"><h3>Interactive maths</h3><p>Drag, pinch and play with visuals that show how the maths works.</p><span class="go">Explore <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></div>
+      </a>
+      <a class="card" href="maths-revision-plan.html">
+        <div class="thumb art" aria-hidden="true">Σ</div>
+        <div class="card-b"><h3>Revision plan</h3><p>How to organise revision so you practise what actually needs it.</p><span class="go">Read <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></div>
+      </a>
+      <a class="card" href="turn-past-paper-mistakes-into-marks.html">
+        <div class="thumb art" aria-hidden="true">✓✗</div>
+        <div class="card-b"><h3>Past paper method</h3><p>What to do after a past paper so every mistake becomes marks.</p><span class="go">Read <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="sec tint">
+  <div class="wrap">
+    <div class="sh"><div><h2>How the live classes work</h2></div></div>
+    <div class="vals">
+      <article><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.2-4 4.3-6 8-6s6.8 2 8 6"/></svg></span><h3>Surinder teaches every lesson</h3><p>Every class is taught live by Surinder, never handed to someone else.</p></article>
+      <article><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg></span><h3>Week by week through the course</h3><p>Lessons follow your exam board specification in order, so nothing is missed.</p></article>
+      <article><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5h16v10H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg></span><h3>Workbooks and feedback</h3><p>Each lesson comes with a workbook and worked solutions, and homework gets personal feedback.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="live-classes">
+  <div class="wrap">
+    <div class="sh"><div><h2>Live classes</h2><p>Weekly online classes for each year group. Register to reserve your place.</p></div></div>
+    <div class="tabs" role="tablist" aria-label="Year group">
+      <button class="on" data-f="all" role="tab" aria-selected="true">All</button><button data-f="gcse" role="tab" aria-selected="false">GCSE</button><button data-f="y12" role="tab" aria-selected="false">Year 12</button><button data-f="y13" role="tab" aria-selected="false">Year 13</button>
+    </div>
+    <div class="lc">
+      <a class="card" data-g="gcse" href="register.html?next=gcse-higher"><div class="thumb"><img src="lesson-08-gcse-key.webp" alt="" loading="lazy" width="3200" height="1800"><span class="tag">GCSE</span></div><div class="card-b"><h3>Year 11 GCSE Maths (Higher)</h3><p>The full Higher course, with exam practice built in.</p><span class="when"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Day and time to be announced</span><span class="go">View class <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></div></a>
+      <a class="card" data-g="y12" href="register.html?next=y12-a-level"><div class="thumb"><img src="lesson-07-cable.webp" alt="" loading="lazy" width="3200" height="1800"><span class="tag">Year 12</span></div><div class="card-b"><h3>Year 12 A-level Maths</h3><p>Pure, Statistics and Mechanics for the first year.</p><span class="when"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Day and time to be announced</span><span class="go">View class <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></div></a>
+      <a class="card" data-g="y13" href="register.html?next=y13-a-level"><div class="thumb"><img src="lesson-10-sweet-spot.webp" alt="" loading="lazy" width="3200" height="1800"><span class="tag">Year 13</span></div><div class="card-b"><h3>Year 13 A-level Maths</h3><p>The second-year content and full exam preparation.</p><span class="when"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Day and time to be announced</span><span class="go">View class <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></div></a>
+    </div>
+  </div>
+</section>
+
+<section class="sec tint" id="reviews">
+  <div class="wrap">
+    <div class="sh"><div><h2>What students say</h2></div></div>
+    <div class="revs2">
+      <blockquote class="rev" style="margin:0"><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M6 24c-2-2-3-4.5-3-7.5C3 11 7 7 12 6l1 2.5c-3 1-5 3.5-5 6h5v9.5zm15 0c-2-2-3-4.5-3-7.5 0-5.5 4-9.5 9-10.5l1 2.5c-3 1-5 3.5-5 6h5v9.5z"/></svg><p>Confidence improved significantly within a short period. Explanations were calm, precise and easy to follow, even when the content felt demanding at first.</p><div class="who"><i>RA</i>Rahim Ahmed</div></blockquote>
+      <blockquote class="rev" style="margin:0"><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M6 24c-2-2-3-4.5-3-7.5C3 11 7 7 12 6l1 2.5c-3 1-5 3.5-5 6h5v9.5zm15 0c-2-2-3-4.5-3-7.5 0-5.5 4-9.5 9-10.5l1 2.5c-3 1-5 3.5-5 6h5v9.5z"/></svg><p>A very professional tutor with an obvious depth of preparation. Every lesson felt purposeful, and the written feedback after sessions was especially helpful.</p><div class="who"><i>JW</i>James Williams</div></blockquote>
+      <blockquote class="rev" style="margin:0"><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M6 24c-2-2-3-4.5-3-7.5C3 11 7 7 12 6l1 2.5c-3 1-5 3.5-5 6h5v9.5zm15 0c-2-2-3-4.5-3-7.5 0-5.5 4-9.5 9-10.5l1 2.5c-3 1-5 3.5-5 6h5v9.5z"/></svg><p>Examination preparation became much more focused. Methods were clearer, mistakes were reduced, and confidence in problem-solving improved greatly.</p><div class="who"><i>HA</i>Hafsa Ali</div></blockquote>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap meet">
+    <div class="meet-img"><img src="images/home/reading.webp" alt="Surinder reading by an arched window" width="1000" height="734" loading="lazy"></div>
+    <div>
+      <h2>Meet Surinder</h2>
+      <p>I studied Mathematics at Loughborough and undertook teacher training in Secondary Mathematics at Brunel. I'm a full-time maths tutor with over 12,000 hours of GCSE, A-level and Further Maths teaching behind me.</p>
+      <ul class="ticks">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Mathematics BSc, Loughborough</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Teacher training, Brunel</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>14+ years of tuition</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Enhanced DBS certificate</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Teaching online, worldwide</li>
+      </ul>
+      <a class="btn btn-navy" href="bio.html">Read my story</a>
+    </div>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:0;padding-bottom:0">
+  <div class="wrap">
+    <div class="band">
+      <div><h2>Start with the free resources</h2><p>Register free to save your progress and hear first when new live classes open.</p></div>
+      <div class="cta"><a class="btn btn-gold" href="register.html">Register free</a><a class="btn btn-line" style="border-color:#fff;color:#fff" href="#free-resources">Free resources</a></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="fg">
+      <div><a class="brand" href="index.html" aria-label="mathstutor home"><img src="images/home/logo.webp" alt="" width="64" height="64"><span class="word">maths<b>tutor</b></span></a><p>Free GCSE and A-level Maths resources and live online classes with Surinder Sangha.</p></div>
+      <div><h4>Live classes</h4><ul><li><a href="#live-classes">GCSE</a></li><li><a href="#live-classes">Year 12</a></li><li><a href="#live-classes">Year 13</a></li></ul></div>
+      <div><h4>Resources</h4><ul><li><a href="question-packs.html">Question packs</a></li><li><a href="living-maths/">Interactive maths</a></li><li><a href="articles.html">Articles</a></li></ul></div>
+      <div><h4>About</h4><ul><li><a href="bio.html">About me</a></li><li><a href="contact.html">Contact</a></li><li><a href="login.html">Log in</a></li></ul></div>
+    </div>
+    <nav class="legal-links" aria-label="Legal and policies"><a href="privacy-notice.html">Privacy notice</a> <span class="sep" aria-hidden="true">|</span> <a href="website-terms-of-use.html">Website terms of use</a> <span class="sep" aria-hidden="true">|</span> <a href="tuition-terms-and-conditions.html">Tuition terms and conditions</a> <span class="sep" aria-hidden="true">|</span> <a href="safeguarding-and-student-code-of-conduct.html">Safeguarding and code of conduct</a> <span class="sep" aria-hidden="true">|</span> <a href="cookie-policy.html">Cookies</a> <span class="sep" aria-hidden="true">|</span> <a href="childrens-privacy-notice.html">Children's privacy notice</a></nav>
+    <div class="legal"><span>Maths Tutor Limited. Registered in England and Wales, company number 17469182.</span><span>© Maths Tutor Limited 2026</span></div>
+  </div>
+</footer>
+
+<script>
+{
+  const btns=document.querySelectorAll('.tabs button'),cards=document.querySelectorAll('.lc .card');
+  btns.forEach(b=>b.addEventListener('click',()=>{
+    btns.forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-selected',on)});
+    cards.forEach(c=>{c.hidden=!(b.dataset.f==='all'||c.dataset.g===b.dataset.f)});
+  }));
+}
+</script>
+<script src="assets/site.js" defer></script>
+</body>
+</html>

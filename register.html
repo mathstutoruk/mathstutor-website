@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Create an account | mathstutor.co.uk</title>
+<meta name="description" content="Student membership: homework, past papers, question packs, interactive videos and interactive games for your course and exam board.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=6">
+<link rel="icon" href="images/home/logo.webp" type="image/webp">
+</head>
+<body class="page" data-account="register">
+<a class="skip" href="#mainContent">Skip to content</a>
+<header class="head">
+  <div class="wrap head-row">
+    <a class="brand" href="index.html" aria-label="mathstutor home"><img src="images/home/logo.webp" alt="" width="64" height="64"><span class="word">maths<b>tutor</b></span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html">Home</a><a href="bio.html">About</a><a href="resources.html">Resources</a><a href="articles.html">Blog</a><a href="contact.html">Contact</a>
+      <a class="btn btn-gold" href="login.html" aria-current="page">Register / Login</a>
+    </nav>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mnav"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg></button>
+  </div>
+  <nav class="wrap mnav" id="mnav" aria-label="Mobile">
+    <a href="index.html">Home</a><a href="bio.html">About</a><a href="resources.html">Resources</a><a href="articles.html">Blog</a><a href="contact.html">Contact</a>
+    <a class="btn btn-gold" href="login.html" aria-current="page">Register / Login</a>
+  </nav>
+</header>
+<main id="mainContent" class="acct">
+  <div class="wrap acct-grid">
+    <section class="acct-intro">
+      <p class="pkg-kicker">Student membership</p>
+      <h1>Everything you need, in one place</h1>
+      <p>One login gives students the full package for their course and exam board. Parents can link to their child's account and follow along.</p>
+      <h2 class="pkg-title">Your membership includes</h2>
+      <ul class="pkg">
+        <li><span class="pkg-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13l2 2 4-4"/></svg></span><div><h3>Homework</h3><p>Set by topic for your course, so you practise what you have just learnt.</p></div></li>
+        <li><span class="pkg-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10v18H7z"/><path d="M10 7h4M10 11h4M10 15h2"/></svg></span><div><h3>Past papers</h3><p>Past papers for your exam board, ready for timed practice.</p></div></li>
+        <li><span class="pkg-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h7v15H4zM13 5h7v15h-7z"/><path d="M6.5 9h2M15.5 9h2M6.5 12h2M15.5 12h2"/></svg></span><div><h3>Question packs</h3><p>Printable topic workbooks with full worked solutions.</p></div></li>
+        <li><span class="pkg-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="13" rx="2"/><path d="M10 9l5 2.5-5 2.5z"/></svg></span><div><h3>Interactive videos</h3><p>Visual lessons you can pause, drag and explore.</p></div></li>
+        <li><span class="pkg-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9h10a4 4 0 014 4v1a3 3 0 01-5.2 2L14 14h-4l-1.8 2A3 3 0 013 14v-1a4 4 0 014-4z"/><path d="M8 11v3M6.5 12.5h3M16 12h.01M18 13.5h.01"/></svg></span><div><h3>Interactive games</h3><p>Quick maths games that build speed and confidence.</p></div></li>
+      </ul>
+    </section>
+    <div class="auth-card">
+      <form id="registerForm" novalidate>
+        <fieldset class="role-pick">
+          <legend>I am a</legend>
+          <label><input type="radio" name="role" value="student" checked><span>Student</span></label>
+          <label><input type="radio" name="role" value="parent"><span>Parent</span></label>
+        </fieldset>
+        <div class="form-row">
+          <div class="form-group"><label for="firstName">First name</label><input id="firstName" name="first_name" autocomplete="given-name" required></div>
+          <div class="form-group"><label for="lastName">Last name</label><input id="lastName" name="last_name" autocomplete="family-name" required></div>
+        </div>
+        <div class="form-group"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+        <div class="form-group" data-for="student"><label for="course">Your course and exam board</label><select id="course" name="course" data-courses></select></div>
+        <p class="hint" data-for="parent" hidden>After signing up, you'll link to your child using the code on their account page.</p>
+        <div class="form-row">
+          <div class="form-group"><label for="password">Password <span>(8+ characters)</span></label><input id="password" name="password" type="password" autocomplete="new-password" minlength="8" required></div>
+          <div class="form-group"><label for="password2">Confirm password</label><input id="password2" name="password2" type="password" autocomplete="new-password" minlength="8" required></div>
+        </div>
+        <label class="check"><input type="checkbox" name="agree" required><span>I agree to the <a href="website-terms-of-use.html">website terms of use</a> and to my details being used to run this account, as set out in the <a href="privacy-notice.html">privacy notice</a>.</span></label>
+        <p id="registerMsg" class="msg" role="alert" hidden></p>
+        <button type="submit" class="submit-btn">Create account</button>
+        <p class="form-note">Already have an account? <a href="login.html">Log in</a></p>
+      </form>
+      <p id="registerDone" class="msg ok" role="status" hidden></p>
+    </div>
+  </div>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="fg">
+      <div><a class="brand" href="index.html" aria-label="mathstutor home"><img src="images/home/logo.webp" alt="" width="64" height="64"><span class="word">maths<b>tutor</b></span></a><p>GCSE and A-level Maths tuition with Surinder Sangha. Online and in Notting Hill.</p></div>
+      <div><h4>Lessons</h4><ul><li><a href="contact.html">One-to-one</a></li><li><a href="group-classes.html">Group classes</a></li><li><a href="contact.html">Book a lesson</a></li></ul></div>
+      <div><h4>Resources</h4><ul><li><a href="resources.html">All resources</a></li><li><a href="predicted-papers.html">Predicted papers</a></li><li><a href="past-papers.html">Past papers</a></li><li><a href="question-packs.html">Question packs</a></li><li><a href="articles.html">Blog</a></li><li><a href="maths-revision-plan.html">Revision plan</a></li></ul></div>
+      <div><h4>About</h4><ul><li><a href="bio.html">About me</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+    </div>
+    <nav class="legal-links" aria-label="Legal and policies"><a href="privacy-notice.html">Privacy notice</a> <span class="sep" aria-hidden="true">|</span> <a href="website-terms-of-use.html">Website terms of use</a> <span class="sep" aria-hidden="true">|</span> <a href="tuition-terms-and-conditions.html">Tuition terms and conditions</a> <span class="sep" aria-hidden="true">|</span> <a href="safeguarding-and-student-code-of-conduct.html">Safeguarding and code of conduct</a> <span class="sep" aria-hidden="true">|</span> <a href="cookie-policy.html">Cookies</a> <span class="sep" aria-hidden="true">|</span> <a href="childrens-privacy-notice.html">Children's privacy notice</a></nav>
+    <div class="legal"><span>Maths Tutor Limited. Registered in England and Wales, company number 17469182.</span><span>© Maths Tutor Limited 2026</span></div>
+  </div>
+</footer>
+<script src="assets/site.js" defer></script>
+<script src="assets/account.js?v=3" defer></script>
+</body>
+</html>
