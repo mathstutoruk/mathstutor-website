@@ -86,6 +86,21 @@ GROUP_STARTS = {
 }
 
 
+SUB_HTML = ('<div class="pack-sub">\n'
+            '                <p class="pack-sub-t"><span class="pack-sub-n">{n}</span>{title}</p>\n'
+            '                {dl}\n'
+            '              </div>')
+
+
+def subs_html(t):
+    rows = []
+    for i, s in enumerate(t["subs"], 1):
+        title = H.escape(s["t"], quote=False)
+        dl = (FREE_HTML.replace("{file}", s["file"]) if s["free"] else LOCK_HTML).replace("{title}", title)
+        rows.append(SUB_HTML.format(n=i, title=title, dl=dl.replace("\n              ", "\n                  ").replace("\n            </div>", "\n                </div>")))
+    return '<div class="pack-subs">\n              ' + "\n              ".join(rows) + "\n            </div>"
+
+
 def slug_of(path):
     return re.sub(r"-(questions|answers)\.pdf$", "", path.split("/")[-1])
 
@@ -106,6 +121,23 @@ def main():
             n = len(starts)
             starts = [s and i + 1 < n and not starts[i + 1] for i, s in enumerate(starts)]
             for i, t in enumerate(sec["topics"]):
+                if "subs" in t:
+                    # Split topic: the first subtopic is free (once its PDFs are public), the rest are members only.
+                    for j, sub in enumerate(t["subs"]):
+                        sub["free"] = j == 0 and len(t["subs"]) > 1 and public(sub["file"])
+                        if j == 0 and not sub["free"]:
+                            waiting.append(f"{page}: {t['t']} / {sub['t']} ({sub['file']})")
+                        if sub["free"]:
+                            sub["q"] = f"packs/{sub['file']}-questions.pdf"
+                            sub["a"] = f"packs/{sub['file']}-answers.pdf"
+                        else:
+                            sub.pop("q", None)
+                            sub.pop("a", None)
+                    t["free"] = t["subs"][0]["free"]
+                    for k in ("q", "a", "file"):
+                        t.pop(k, None)
+                    flags.append(t)
+                    continue
                 if "file" not in t:
                     t["file"] = slug_of(t.get("q") or t.get("a"))
                 start = starts[i]
@@ -130,8 +162,13 @@ def main():
             t = next(items)
             title = re.search(r"<h3>(.*?)</h3>", block).group(1)
             assert H.unescape(title) == t["t"], f"{page}: HTML has {title!r}, packs.json has {t['t']!r}"
-            new = (FREE_HTML.replace("{file}", t["file"]) if t["free"] else LOCK_HTML).replace("{title}", title)
-            return re.sub(r'<div class="pack-downloads[^"]*">.*?</div>', new, block, flags=re.S)
+            if "subs" in t:
+                new = subs_html(t)
+            else:
+                new = (FREE_HTML.replace("{file}", t["file"]) if t["free"] else LOCK_HTML).replace("{title}", title)
+            # Everything after the title block (downloads or a subtopic list) is regenerated.
+            head = re.match(r"<li>\s*<div>.*?</div>", block, flags=re.S).group(0)
+            return head + "\n            " + new + "\n          </li>"
 
         html = re.sub(r"<li>\s*<div>\s*<h3>.*?</li>", repl, html, flags=re.S)
         assert next(items, None) is None, f"{page}: more topics in packs.json than on the page"

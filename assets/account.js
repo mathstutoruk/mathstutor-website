@@ -138,7 +138,7 @@ window.MT_CONFIG = window.MT_CONFIG || {
       box.innerHTML = `<div class="pack-tools"><p><b>${count} topic packs</b> for ${esc(data.title)}</p>
         <label class="search"><span class="sr">Search topics</span><input type="search" placeholder="Search topics" data-filter></label></div>` +
         data.sections.map(s => `<details class="pack-group" open><summary>${esc(s.h)} <span>${s.topics.length}</span></summary><ul>` +
-          s.topics.map(t => `<li data-topic="${esc(t.t.toLowerCase())}"><span>${esc(t.t)}</span><span class="dl">` +
+          s.topics.flatMap(t => t.subs ? t.subs.map(u => ({ ...u, t: `${t.t}: ${u.t}` })) : [t]).map(t => `<li data-topic="${esc(t.t.toLowerCase())}"><span>${esc(t.t)}</span><span class="dl">` +
             (t.free
               ? `<a href="${esc(t.q)}" target="_blank" rel="noopener">Workbook</a><a href="${esc(t.a)}" target="_blank" rel="noopener">Solutions</a>`
               : `<span class="locked">Members only</span>`) + `</span></li>`).join("") +
