@@ -343,10 +343,10 @@ input[type=range]{width:100%;accent-color:var(--navy);height:28px}
 .page main.container .card h3{font-size:20px;font-weight:800;color:var(--navy);margin-bottom:10px}
 .page main.container .card p{color:var(--muted);font-size:16px;margin-bottom:10px}
 .page .lesson-link{color:var(--navy2);font-weight:700}
-.page .personal-gallery{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.page .personal-gallery{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
 .page .personal-gallery figure{margin:0}
-.page .personal-gallery img{border-radius:18px;aspect-ratio:4/5;object-fit:cover;width:100%}
-.page .personal-gallery img.brussels-photo{object-position:50% 30%}
+.page .personal-gallery img{border-radius:18px;aspect-ratio:2/3;object-fit:cover;width:100%}
+.page .personal-gallery img.brussels-photo{object-position:50% 12%}
 .page .personal-gallery figcaption{margin-top:8px;font-weight:600;color:var(--muted)}
 .page main.container{padding-bottom:96px}
 
@@ -602,3 +602,5 @@ a.pkg-tile:hover{border-color:var(--navy)}
   .tb-grid{grid-template-columns:1fr;gap:20px}
   .tb-shade{background:linear-gradient(to top,var(--deep,#0b1f4b) 0,var(--deep,#0b1f4b) 23%,rgba(7,22,55,.88) 27%,rgba(7,22,55,.55) 31%,rgba(7,22,55,0) 40%)}
 }
+
+@media(max-width:900px){.page .personal-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}}
