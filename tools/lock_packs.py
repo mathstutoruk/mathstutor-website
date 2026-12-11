@@ -95,6 +95,7 @@ SUB_HTML = ('<div class="pack-sub">\n'
 def subs_html(t):
     rows = []
     for i, s in enumerate(t["subs"], 1):
+        assert not re.search(r"[$\\]", s["t"]), f"Raw LaTeX in title {s['t']!r}: website titles are plain text, not typeset"
         title = H.escape(s["t"], quote=False)
         dl = (FREE_HTML.replace("{file}", s["file"]) if s["free"] else LOCK_HTML).replace("{title}", title)
         rows.append(SUB_HTML.format(n=i, title=title, dl=dl.replace("\n              ", "\n                  ").replace("\n            </div>", "\n                </div>")))
