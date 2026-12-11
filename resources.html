@@ -10,6 +10,17 @@
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css?v=7">
 <link rel="icon" href="images/home/logo.webp" type="image/webp">
+<style>
+.thumb-live{background:radial-gradient(120% 90% at 30% 20%,#1d4ed8 0%,#0f2f7a 45%,#081a45 100%)}
+.thumb-live::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(147,197,253,.10) 1px,transparent 1px),linear-gradient(90deg,rgba(147,197,253,.10) 1px,transparent 1px);background-size:22px 22px;box-shadow:inset 0 0 60px rgba(3,10,30,.7);pointer-events:none}
+.thumb-live canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.thumb-live .tag{z-index:1}
+.thumb-post{background:linear-gradient(135deg,#eef4ff,#fff);display:flex;align-items:center;padding:18px 20px}
+.post-mini{display:flex;flex-direction:column;gap:8px;background:#fff;border:1px solid var(--line);border-left:4px solid #d4a72c;border-radius:12px;padding:14px 16px;box-shadow:0 10px 24px -16px rgba(11,31,75,.45);width:100%}
+.pm-meta{font-size:12px;color:#64748b}.pm-meta b{color:#b8871a;font-weight:700;text-transform:uppercase;letter-spacing:.04em;font-size:11px}
+.pm-h{font-weight:800;color:var(--navy);font-size:16px;line-height:1.25}
+.pm-p{font-size:13px;line-height:1.45;color:#475569;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+</style>
 </head>
 <body class="page">
 <a class="skip" href="#mainContent">Skip to content</a>
@@ -39,15 +50,15 @@
     <div class="sh"><div><h2>Explore my resources</h2><p>Start with the first topic of any course. Register or log in to unlock the rest.</p></div></div>
     <div class="res">
       <a class="card" href="question-packs.html">
-        <div class="thumb"><img src="lesson-02-level-two.webp" alt="" loading="lazy"><span class="tag">463 packs</span></div>
+        <div class="thumb"><img src="lesson-02-level-two.webp" alt="" loading="lazy"><span class="tag">1,266 packs</span></div>
         <div class="card-b"><h3>Question packs</h3><p>Exam-style workbooks with fully worked solutions, sorted by course and exam board.</p><span class="go">Find your course <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></div>
       </a>
       <a class="card" href="living-maths/">
-        <div class="thumb"><img src="lesson-04-projectiles.webp" alt="" loading="lazy"></div>
+        <div class="thumb thumb-live" aria-hidden="true"><canvas class="micro"></canvas><span class="tag">Interactive</span></div>
         <div class="card-b"><h3>Interactive maths</h3><p>Move, drag and pinch the maths yourself to see how the ideas really work.</p><span class="go">Try it now <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></div>
       </a>
       <a class="card" href="articles.html">
-        <div class="thumb"><img src="lesson-08-gcse-key.webp" alt="" loading="lazy"></div>
+        <div class="thumb thumb-post" aria-hidden="true"><div class="post-mini"><span class="pm-meta"><b>Revision planning</b> · 4 minute read</span><span class="pm-h">Build a maths revision plan around the questions you struggle with</span><span class="pm-p">Choose topics from your own question attempts, organise a manageable week, then adjust the plan as your marks change.</span></div></div>
         <div class="card-b"><h3>Blog</h3><p>Revision plans and exam technique, so your practice turns into marks.</p><span class="go">Read the blog <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></div>
       </a>
     </div>
@@ -87,6 +98,21 @@
     <div class="legal"><span>Maths Tutor Limited. Registered in England and Wales, company number 17469182.</span><span>© Maths Tutor Limited 2026</span></div>
   </div>
 </footer>
+<script>
+(()=>{const c=document.querySelector('.thumb-live canvas');if(!c)return;const x=c.getContext('2d');
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;let W,H,d=Math.min(devicePixelRatio||1,2),P=[];
+function size(){const r=c.getBoundingClientRect();W=r.width;H=r.height;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0)}
+size();addEventListener('resize',size);
+for(let i=0;i<70;i++)P.push({x:Math.random(),y:Math.random(),r:.6+Math.random()*2.2,vx:(Math.random()-.5)*.0006,vy:(Math.random()-.5)*.0006,p:Math.random()*6.28});
+function draw(t){x.clearRect(0,0,W,H);
+ x.lineWidth=1.6;x.strokeStyle='rgba(212,167,44,.75)';x.beginPath();
+ for(let i=0;i<=W;i+=3){const y=H*.55+Math.sin(i/W*9+t/1400)*H*.13*Math.sin(t/3100+1)+Math.sin(i/W*23-t/900)*3;i?x.lineTo(i,y):x.moveTo(i,y)}x.stroke();
+ for(const q of P){q.vx+=(Math.random()-.5)*.00012;q.vy+=(Math.random()-.5)*.00012;q.vx*=.98;q.vy*=.98;q.x=(q.x+q.vx+1)%1;q.y=(q.y+q.vy+1)%1;
+  const a=.35+.35*Math.sin(t/700+q.p);const g=x.createRadialGradient(q.x*W,q.y*H,0,q.x*W,q.y*H,q.r*4);
+  g.addColorStop(0,`rgba(191,219,254,${a})`);g.addColorStop(1,'rgba(191,219,254,0)');x.fillStyle=g;x.beginPath();x.arc(q.x*W,q.y*H,q.r*4,0,6.28);x.fill()}
+ if(!still)requestAnimationFrame(draw)}
+requestAnimationFrame(draw)})();
+</script>
 <script src="assets/site.js" defer></script>
 
 </body>
