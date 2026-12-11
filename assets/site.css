@@ -343,7 +343,7 @@ input[type=range]{width:100%;accent-color:var(--navy);height:28px}
 .page main.container .card h3{font-size:20px;font-weight:800;color:var(--navy);margin-bottom:10px}
 .page main.container .card p{color:var(--muted);font-size:16px;margin-bottom:10px}
 .page .lesson-link{color:var(--navy2);font-weight:700}
-.page .personal-gallery{grid-column:1/-1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.page .personal-gallery{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .page .personal-gallery figure{margin:0}
 .page .personal-gallery img{border-radius:18px;aspect-ratio:2/3;object-fit:cover;width:100%}
 .page .personal-gallery img.brussels-photo{object-position:50% 12%}
