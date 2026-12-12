@@ -54,3 +54,8 @@
 @media(prefers-reduced-motion:reduce){
   .page .gallery-carousel figure,.page .gallery-carousel figcaption{transition:none}
 }
+
+/* Brussels is a very tall photo: give it a narrower, taller-shaped slide (same height
+   as the others) so both the flag on top of the Atomium and the chin fit in. */
+.page .gallery-carousel figure:has(.brussels-photo){flex-basis:calc(var(--slide)*.8)}
+.page .gallery-carousel img.brussels-photo{aspect-ratio:3/5!important;object-position:50% 0}
