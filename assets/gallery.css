@@ -1,0 +1,56 @@
+/* Rotating photo carousel ("turnstile") for the About page galleries.
+   Only active once gallery.js has run; without JS the original grid stays. */
+.page .gallery-carousel{grid-column:1/-1;position:relative;margin:4px 0 8px}
+.page .gallery-carousel .personal-gallery{
+  display:flex;gap:0;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;
+  padding:18px 0 6px;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain
+}
+.page .gallery-carousel .personal-gallery::-webkit-scrollbar{display:none}
+.page .gallery-carousel .personal-gallery::before,
+.page .gallery-carousel .personal-gallery::after{content:"";flex:0 0 calc(50% - var(--slide)/2)}
+.page .gallery-carousel{--slide:min(340px,64vw)}
+.page .gallery-carousel.wide{--slide:min(620px,82vw)}
+.page .gallery-carousel figure{
+  flex:0 0 var(--slide);margin:0;scroll-snap-align:center;
+  transform:scale(.82);opacity:.45;filter:saturate(.7);
+  transition:transform .45s cubic-bezier(.2,.7,.2,1),opacity .45s,filter .45s;
+  grid-column:auto!important
+}
+.page .gallery-carousel figure.is-active{transform:scale(1);opacity:1;filter:none}
+.page .gallery-carousel img{
+  width:100%;aspect-ratio:3/4!important;object-fit:cover;border-radius:20px;
+  box-shadow:0 26px 50px -30px rgba(11,31,75,.55);cursor:pointer;
+  -webkit-user-drag:none;user-select:none
+}
+.page .gallery-carousel.wide img{aspect-ratio:4/3!important}
+.page .gallery-carousel figcaption{
+  margin-top:12px;text-align:center;font-weight:700;color:var(--navy);
+  opacity:0;transition:opacity .3s
+}
+.page .gallery-carousel figure.is-active figcaption{opacity:1}
+
+.page .gc-btn{
+  position:absolute;top:calc(50% - 22px);transform:translateY(-50%);z-index:2;
+  width:48px;height:48px;border-radius:50%;border:0;cursor:pointer;
+  background:#fff;color:var(--navy);box-shadow:0 10px 24px -10px rgba(11,31,75,.6);
+  display:grid;place-items:center;transition:transform .15s,background-color .15s
+}
+.page .gc-btn:hover{background:var(--gold);transform:translateY(-50%) scale(1.06)}
+.page .gc-btn svg{width:22px;height:22px}
+.page .gc-prev{left:max(0px,calc(50% - var(--slide)/2 - 62px))}
+.page .gc-next{right:max(0px,calc(50% - var(--slide)/2 - 62px))}
+
+.page .gc-dots{display:flex;justify-content:center;gap:8px;margin-top:14px}
+.page .gc-dots button{
+  width:9px;height:9px;padding:0;border:0;border-radius:999px;cursor:pointer;
+  background:#c9d3e6;transition:width .3s,background-color .3s
+}
+.page .gc-dots button[aria-current="true"]{width:26px;background:var(--gold)}
+
+@media(max-width:600px){
+  .page .gc-btn{width:40px;height:40px}
+  .page .gc-prev{left:4px}.page .gc-next{right:4px}
+}
+@media(prefers-reduced-motion:reduce){
+  .page .gallery-carousel figure,.page .gallery-carousel figcaption{transition:none}
+}
