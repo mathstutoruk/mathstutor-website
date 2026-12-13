@@ -15,8 +15,8 @@
 <style>
 .c-hero-photo{position:relative;overflow:hidden;min-height:420px;display:flex;align-items:center}
 .c-hero-photo .wrap{position:relative;z-index:1}
-.c-hero-bg{position:absolute;inset:0 0 0 auto;width:min(66%,900px);
-  background:url(images/courses-hero.webp?v=3) 55% 30%/cover no-repeat;
+.c-hero-bg{position:absolute;inset:0 max(0px,calc(50% - 640px)) 0 auto;width:min(46%,520px);
+  background:url(images/courses-hero.webp?v=4) 50% 8%/cover no-repeat;
   -webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.6) 35%,#000 65%),linear-gradient(180deg,#000 72%,transparent 100%);
   -webkit-mask-composite:source-in;mask-composite:intersect;
   mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.6) 35%,#000 65%),linear-gradient(180deg,#000 72%,transparent 100%);
@@ -25,7 +25,7 @@
 .c-hero-photo .lead{max-width:560px}
 @media(max-width:700px){
   .c-hero-photo{min-height:420px;align-items:flex-end;padding-bottom:28px}
-  .c-hero-bg{width:100%;background-position:50% 25%;background-size:auto 115%;
+  .c-hero-bg{width:100%;background-position:50% 6%;background-size:cover;
     -webkit-mask-image:linear-gradient(180deg,#000 30%,transparent 95%);mask-image:linear-gradient(180deg,#000 30%,transparent 95%)}
   .c-hero-bg::after{background:linear-gradient(180deg,rgba(234,241,255,.2) 0%,rgba(234,241,255,.75) 55%,#fff 92%)}
 }
