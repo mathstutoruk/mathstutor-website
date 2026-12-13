@@ -1,0 +1,40 @@
+/* Revolving 3D photo drum for the About page galleries.
+   Only active once gallery3d.js has run; without JS the original grid stays. */
+.page .ring{grid-column:1/-1;position:relative;margin:8px 0 8px;--slide:min(320px,62vw)}
+.page .ring.wide{--slide:min(560px,80vw)}
+.page .ring-stage{
+  position:relative;height:calc(var(--slide)*4/3 + 52px);
+  perspective:1600px;perspective-origin:50% 40%;
+  overflow:hidden;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;outline:none
+}
+.page .ring.wide .ring-stage{height:calc(var(--slide)*3/4 + 52px)}
+.page .ring-stage.dragging{cursor:grabbing}
+.page .ring-stage .personal-gallery{display:block!important;position:absolute;inset:0;transform-style:preserve-3d;margin:0;padding:0}
+.page .ring figure{
+  position:absolute;left:50%;top:6px;width:var(--slide);margin:0!important;
+  backface-visibility:hidden;-webkit-backface-visibility:hidden;will-change:transform,opacity
+}
+.page .ring img{
+  width:100%;aspect-ratio:3/4!important;object-fit:cover;border-radius:20px;display:block;
+  box-shadow:0 26px 50px -28px rgba(11,31,75,.6);pointer-events:none;-webkit-user-drag:none
+}
+.page .ring.wide img{aspect-ratio:4/3!important}
+.page .ring figure:has(.brussels-photo){width:calc(var(--slide)*.8)}
+.page .ring img.brussels-photo{aspect-ratio:3/5!important;object-position:50% 0}
+.page .ring figcaption{margin-top:12px;text-align:center;font-weight:700;color:var(--navy);opacity:0;transition:opacity .25s}
+.page .ring figure.is-front figcaption{opacity:1}
+
+.page .ring .gc-btn{
+  position:absolute;top:calc(50% - 30px);transform:translateY(-50%);z-index:500;
+  width:46px;height:46px;border-radius:50%;border:0;cursor:pointer;
+  background:#fff;color:var(--navy);box-shadow:0 10px 24px -10px rgba(11,31,75,.6);
+  display:grid;place-items:center;transition:background-color .15s
+}
+.page .ring .gc-btn:hover{background:var(--gold)}
+.page .ring .gc-btn svg{width:22px;height:22px}
+.page .ring .gc-prev{left:4px}
+.page .ring .gc-next{right:4px}
+.page .ring .gc-dots{display:flex;justify-content:center;gap:8px;margin-top:10px}
+.page .ring .gc-dots button{width:9px;height:9px;padding:0;border:0;border-radius:999px;cursor:pointer;background:#c9d3e6;transition:width .3s,background-color .3s}
+.page .ring .gc-dots button[aria-current="true"]{width:26px;background:var(--gold)}
+@media(max-width:600px){.page .ring .gc-btn{width:40px;height:40px}}
