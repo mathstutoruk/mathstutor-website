@@ -69,3 +69,19 @@
 }
 
 .c-how{margin:0;padding:18px 22px 18px 44px;background:#fff;border:1px solid var(--line);border-radius:16px;line-height:1.9;color:var(--ink)}
+
+/* Week-by-week plan */
+.cp-terms summary small{margin-left:auto;margin-right:14px;font-size:14px;font-weight:600;color:var(--muted)}
+.wk-list{list-style:none;margin:0;padding:0 12px 12px}
+.wk{display:grid;grid-template-columns:78px 64px 1fr;gap:10px;align-items:start;padding:11px 10px;border-top:1px solid var(--line);font-size:15px;line-height:1.45}
+.wk-n{font-weight:800;color:var(--navy)}
+.wk-d{color:var(--muted);font-weight:600}
+.wk-t{color:var(--ink)}
+.wk-l{display:flex;gap:6px}
+.wk-l + .wk-l{margin-top:4px}
+.wk-l b{flex:0 0 34px;color:var(--gold);font-weight:800}
+.wk.assess{background:#fff8e6;border-radius:10px}
+.wk.assess .wk-t{font-weight:800;color:var(--navy)}
+.wk.exam .wk-t{font-weight:600}
+.wk.break .wk-t{color:var(--muted);font-style:italic}
+@media(max-width:600px){.wk{grid-template-columns:62px 52px 1fr;gap:8px;font-size:14px;padding:10px 6px}}
