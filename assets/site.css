@@ -608,3 +608,4 @@ a.pkg-tile:hover{border-color:var(--navy)}
 .page .heritage-gallery img{aspect-ratio:4/3}
 @media(max-width:900px){.page .heritage-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(min-width:901px){.page .personal-gallery figure:last-child:nth-child(3n+1){grid-column:2}}
+.page #group-courses .group-rate-main{display:inline-block;margin:-4px 0 22px;font-size:20px;font-weight:800;color:var(--navy);background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 16px}
