@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css?v=17">
-<link rel="stylesheet" href="assets/courses.css?v=1">
+<link rel="stylesheet" href="assets/courses.css?v=2">
 <link rel="icon" href="images/home/logo.webp" type="image/webp">
 </head>
 <body class="page">
@@ -63,6 +63,15 @@
   </div>
 </footer>
 <script src="assets/site.js" defer></script>
-
+<script>
+{
+  const q = new URLSearchParams(location.search);
+  const subjects = {"gcse-maths": "GCSE Mathematics", "gcse-further-maths": "GCSE Further Mathematics",
+                    "a-level-maths": "A-Level Mathematics", "a-level-further-maths": "Further Mathematics"};
+  if (subjects[q.get("subject")]) document.getElementById("tuitionSubject").value = subjects[q.get("subject")];
+  if (q.get("format") === "group") document.getElementById("tuitionFormat").value = "Group classes";
+  if (q.get("format") === "one-to-one") document.getElementById("tuitionFormat").value = "One-to-one";
+}
+</script>
 </body>
 </html>
