@@ -24,6 +24,7 @@
 .c-shape{position:absolute;right:18px;top:50%;transform:translateY(-50%);width:78px;height:78px;fill:rgba(212,167,44,.12);stroke:var(--gold);stroke-width:3;stroke-linejoin:round}
 .c-band .day{display:block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);font-weight:800}
 .c-band .time{display:block;font-size:30px;font-weight:800;margin-top:4px;letter-spacing:-.01em}
+.c-band .time.sm{font-size:22px;margin-top:8px}
 .c-band .freq{display:block;font-size:14px;opacity:.85;margin-top:2px}
 .c-body{padding:20px 22px 22px;display:flex;flex-direction:column;flex:1}
 .c-body h3{margin:0 0 8px;font-size:20px;color:var(--navy);line-height:1.25}
