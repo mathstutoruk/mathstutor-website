@@ -21,6 +21,9 @@
 .page .ring.wide img{aspect-ratio:4/3!important}
 .page .ring figure:has(.brussels-photo){width:calc(var(--slide)*.8)}
 .page .ring img.brussels-photo{aspect-ratio:3/5!important;object-position:50% 0}
+/* Landscape photos where the view matters (Athens, Venice): wider card, centred in the row */
+.page .ring figure:has(.view-photo){--vw:min(427px,88vw);width:var(--vw);top:calc(6px + (var(--slide)*4/3 - var(--vw)*.746)/2)}
+.page .ring img.view-photo{aspect-ratio:670/500!important}
 .page .ring figcaption{margin-top:12px;text-align:center;font-weight:700;color:var(--navy);opacity:0;transition:opacity .25s}
 .page .ring figure.is-front figcaption{opacity:1}
 
