@@ -5,7 +5,7 @@ import sys
 sys.path.insert(0, "tools")
 from build_pages import page
 
-SCRIPT = '<script src="assets/account.js?v=3" defer></script>'
+SCRIPT = '<script src="assets/account.js?v=6" defer></script>'
 
 REGISTER = '''<main id="mainContent" class="acct">
   <div class="wrap acct-grid">
@@ -18,7 +18,7 @@ REGISTER = '''<main id="mainContent" class="acct">
         <li><span class="pkg-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13l2 2 4-4"/></svg></span><div><h3>Homework</h3><p>Set by topic for your course, so you practise what you have just learnt.</p></div></li>
         <li><span class="pkg-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10v18H7z"/><path d="M10 7h4M10 11h4M10 15h2"/></svg></span><div><h3>Past papers</h3><p>Past papers for your exam board, ready for timed practice.</p></div></li>
         <li><span class="pkg-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h7v15H4zM13 5h7v15h-7z"/><path d="M6.5 9h2M15.5 9h2M6.5 12h2M15.5 12h2"/></svg></span><div><h3>Question packs</h3><p>Printable topic workbooks with full worked solutions.</p></div></li>
-        <li><span class="pkg-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="13" rx="2"/><path d="M10 9l5 2.5-5 2.5z"/></svg></span><div><h3>Interactive videos</h3><p>Visual lessons you can pause, drag and explore.</p></div></li>
+        <li><span class="pkg-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="13" rx="2"/><path d="M10 9l5 2.5-5 2.5z"/></svg></span><div><h3>Interactive maths</h3><p>Visual lessons you can pause, drag and explore.</p></div></li>
         <li><span class="pkg-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9h10a4 4 0 014 4v1a3 3 0 01-5.2 2L14 14h-4l-1.8 2A3 3 0 013 14v-1a4 4 0 014-4z"/><path d="M8 11v3M6.5 12.5h3M16 12h.01M18 13.5h.01"/></svg></span><div><h3>Interactive games</h3><p>Quick maths games that build speed and confidence.</p></div></li>
       </ul>
     </section>
@@ -54,7 +54,7 @@ LOGIN = '''<main id="mainContent" class="acct">
   <div class="wrap acct-narrow">
     <div class="auth-card">
       <h1>Log in</h1>
-      <p class="acct-sub">Welcome back. Log in for your homework, past papers, question packs, interactive videos and games.</p>
+      <p class="acct-sub">Welcome back. Log in for your homework, past papers, question packs, interactive maths and games.</p>
       <form id="loginForm">
         <div class="form-group"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required></div>
         <div class="form-group"><label for="password">Password</label><input id="password" name="password" type="password" autocomplete="current-password" required></div>
@@ -105,7 +105,7 @@ ACCOUNT = '''<main id="mainContent" class="acct">
         <h2>My membership</h2>
         <div class="pkg-tiles">
           <a class="pkg-tile" href="#myPacksTitle"><h3>Question packs</h3><p>Topic workbooks with worked solutions.</p><span class="pill-s ok">Open</span></a>
-          <a class="pkg-tile" href="living-maths/"><h3>Interactive videos</h3><p>Visual lessons to explore.</p><span class="pill-s ok">Open</span></a>
+          <a class="pkg-tile" href="living-maths/"><h3>Interactive maths</h3><p>Visual lessons to explore.</p><span class="pill-s ok">Open</span></a>
           <div class="pkg-tile"><h3>Homework</h3><p>Set by topic for your course.</p><span class="pill-s">Coming soon</span></div>
           <div class="pkg-tile"><h3>Past papers</h3><p>For your exam board.</p><span class="pill-s">Coming soon</span></div>
           <div class="pkg-tile"><h3>Interactive games</h3><p>Build speed and confidence.</p><span class="pill-s">Coming soon</span></div>
@@ -143,7 +143,7 @@ ACCOUNT = '''<main id="mainContent" class="acct">
 </main>'''
 
 for name, title, desc, main in [
-    ("register.html", "Create an account | mathstutor.co.uk", "Student membership: homework, past papers, question packs, interactive videos and interactive games for your course and exam board.", REGISTER),
+    ("register.html", "Create an account | mathstutor.co.uk", "Student membership: homework, past papers, question packs, interactive maths and interactive games for your course and exam board.", REGISTER),
     ("login.html", "Log in | mathstutor.co.uk", "Log in to your mathstutor.co.uk student or parent account.", LOGIN),
     ("account.html", "My account | mathstutor.co.uk", "Your mathstutor.co.uk account.", ACCOUNT),
 ]:

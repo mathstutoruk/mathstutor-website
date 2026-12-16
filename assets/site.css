@@ -659,3 +659,23 @@ em.hl{font-style:normal;color:var(--cyan)}
 .card .level,.level{border-radius:4px}
 .res .go{color:var(--cyan)}
 .course .go{border-radius:6px;color:#fff;font-weight:600}
+
+/* homepage: course first, portal band, real cover art */
+.thumb img.slide-pic{object-fit:contain;background:#fff}
+.portal-band{background:var(--teal);color:#e4f6fa;padding:88px 0;overflow:hidden}
+.portal-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:64px;align-items:center}
+.portal-band h2{color:#fff;font-size:clamp(30px,3.6vw,44px);line-height:1.12}
+.portal-band p{color:rgba(228,246,250,.82);margin-top:16px;font-size:17px}
+.portal-band ul{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:16px}
+.portal-band li{display:flex;gap:12px;align-items:flex-start}
+.portal-band li svg{width:22px;height:22px;flex:none;color:var(--cyan);margin-top:2px}
+.portal-band li b{color:#fff}
+.portal-shot{margin:0;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 36px 70px -24px rgba(0,0,0,.6)}
+.portal-shot img{display:block;width:100%;height:auto}
+.pbar{display:flex;align-items:center;gap:7px;padding:10px 14px;background:#d7eaef}.pbar i{width:10px;height:10px;border-radius:50%;background:#9dbcc5}.pbar span{margin-left:10px;font-size:13px;color:#3d5a63}
+.page .paper-cover{display:block;width:100%;max-width:210px;height:auto;margin:0 auto;border-radius:4px;box-shadow:0 14px 30px -14px rgba(10,54,67,.5)}
+.page .try-free{display:grid;grid-template-columns:1.35fr 1fr;gap:32px;align-items:center;margin:8px 0 48px;padding:24px;border:1px solid var(--line);border-radius:16px;background:#fff}
+.page .try-free img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
+.page .try-free h2{margin:0 0 10px!important}.page .try-free p{margin:0 0 18px;color:var(--muted)}
+@media(max-width:900px){.portal-band{padding:60px 0}.portal-grid{grid-template-columns:1fr;gap:36px}.page .try-free{grid-template-columns:1fr;padding:16px;gap:20px}}
+@media(min-width:901px){.page .topic-list:has(.paper-item){grid-template-columns:repeat(3,minmax(0,1fr))}}
