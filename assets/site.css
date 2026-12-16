@@ -671,3 +671,15 @@ em.hl{font-style:normal;color:var(--cyan)}
 /* portal: packs that open with a paid class */
 .dl a.join{background:transparent!important;color:var(--teal)!important;border:1.5px dashed #8fb4bd!important}
 .pack-note{margin:0 0 16px;color:var(--muted)}
+.course{border:1px solid var(--line);border-radius:16px;background:#fff;margin-bottom:12px;scroll-margin-top:90px}
+.course>summary{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;min-height:64px;padding:14px 56px 14px 22px;position:relative;cursor:pointer;list-style:none;border-radius:16px}
+.course>summary::-webkit-details-marker{display:none}
+.course>summary::after{content:"";position:absolute;right:26px;top:50%;width:10px;height:10px;border:solid var(--navy);border-width:0 2.5px 2.5px 0;transform:translateY(-70%) rotate(45deg)}
+.course[open]>summary::after{transform:translateY(-30%) rotate(225deg)}
+.course>summary:hover{background:var(--sky)}
+.course>summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.course-name{font-weight:800;font-size:18px;color:var(--navy)}
+.course-count{color:var(--muted);font-size:15px}
+.course-about{padding:4px 22px 18px;color:var(--muted);margin:0}
+.course>.topic-list{padding:0 22px 22px}
+@media(max-width:640px){.course-name,.course-count{flex-basis:100%}.course>.topic-list{padding:0 14px 14px}}
