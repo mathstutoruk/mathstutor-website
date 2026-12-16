@@ -35,7 +35,7 @@ def header(active):
     return f'''<a class="skip" href="#mainContent">Skip to content</a>
 <header class="head">
   <div class="wrap head-row">
-    <a class="brand" href="index.html" aria-label="mathstutor home"><img src="images/home/logo.webp" alt="" width="64" height="64"><span class="word">maths<b>tutor</b></span></a>
+    <a class="brand" href="index.html" aria-label="mathstutor home"><img src="images/home/logo.webp" alt="" width="64" height="64"></a>
     <nav class="nav" aria-label="Main">
       {chr(10).join("      " + l for l in links()).strip()}
       <a class="btn btn-gold" href="login.html"{cur}>Register / Login</a>
@@ -52,7 +52,7 @@ def header(active):
 FOOTER = '''<footer class="foot">
   <div class="wrap">
     <div class="fg">
-      <div><a class="brand" href="index.html" aria-label="mathstutor home"><img src="images/home/logo.webp" alt="" width="64" height="64"><span class="word">maths<b>tutor</b></span></a><p>GCSE and A-level Maths tuition with Surinder Sangha. Online and in Notting Hill.</p></div>
+      <div><a class="brand" href="index.html" aria-label="mathstutor home"><img src="images/home/logo.webp" alt="" width="64" height="64"></a><p>GCSE and A-level Maths tuition with Surinder Sangha. Online and in Notting Hill.</p></div>
       <div><h4>Lessons</h4><ul><li><a href="contact.html">One-to-one</a></li><li><a href="group-classes.html">Group classes</a></li><li><a href="contact.html">Book a lesson</a></li></ul></div>
       <div><h4>Resources</h4><ul><li><a href="resources.html">All resources</a></li><li><a href="predicted-papers.html">Predicted papers</a></li><li><a href="past-papers.html">Past papers</a></li><li><a href="question-packs.html">Question packs</a></li><li><a href="articles.html">Blog</a></li><li><a href="maths-revision-plan.html">Revision plan</a></li></ul></div>
       <div><h4>About</h4><ul><li><a href="bio.html">About me</a></li><li><a href="contact.html">Contact</a></li></ul></div>
