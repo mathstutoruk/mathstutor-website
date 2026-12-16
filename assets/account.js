@@ -129,20 +129,43 @@ window.MT_CONFIG = window.MT_CONFIG || {
     let packs = null;
     const loadPacks = async () => packs || (packs = await fetch("assets/packs.json").then(r => r.json()));
 
+    // Classes this person has paid for (see docs/paid-access.sql). Storage enforces it; this only decides the buttons.
+    let paid = null;
+    const paidClasses = async () => {
+      if (paid) return paid;
+      if (!LIVE || !sb) return (paid = []);
+      const { data, error } = await sb.rpc("my_classes");
+      return (paid = error ? [] : (data || []).map(c => typeof c === "string" ? c : c.my_classes));
+    };
+    const classOf = key => (COURSES.find(([, list]) => list.some(([k]) => k === key)) || [""])[0];
+
     const renderPacks = async (key, target) => {
       const box = $(target);
       if (!key) { box.innerHTML = '<p class="empty">Choose your course above to see its question packs.</p>'; return; }
       const data = (await loadPacks())[key];
       if (!data) { box.innerHTML = '<p class="empty">No question packs found for this course.</p>'; return; }
+      const open = (await paidClasses()).includes(classOf(key));
       const count = data.sections.reduce((n, s) => n + s.topics.length, 0);
       box.innerHTML = `<div class="pack-tools"><p><b>${count} topic packs</b> for ${esc(data.title)}</p>
         <label class="search"><span class="sr">Search topics</span><input type="search" placeholder="Search topics" data-filter></label></div>` +
+        (open ? "" : '<p class="pack-note">The first pack in each topic is yours to download now. The rest open when you join a live class.</p>') +
+        '<p class="msg" role="status" data-packmsg hidden></p>' +
         data.sections.map(s => `<details class="pack-group" open><summary>${esc(s.h)} <span>${s.topics.length}</span></summary><ul>` +
           s.topics.flatMap(t => t.subs ? t.subs.map(u => ({ ...u, t: u.t.startsWith(t.t + ":") ? u.t : `${t.t}: ${u.t}` })) : [t]).map(t => `<li data-topic="${esc(t.t.toLowerCase())}"><span>${esc(t.t)}</span><span class="dl">` +
             (t.free
               ? `<a href="${esc(t.q)}" target="_blank" rel="noopener">Workbook</a><a href="${esc(t.a)}" target="_blank" rel="noopener">Solutions</a>`
-              : `<span class="locked">Members only</span>`) + `</span></li>`).join("") +
+              : open
+              ? `<a href="#" data-file="${esc(t.file)}-questions.pdf">Workbook</a><a href="#" data-file="${esc(t.file)}-answers.pdf">Solutions</a>`
+              : `<a class="join" href="courses.html">Join a class</a>`) + `</span></li>`).join("") +
           `</ul></details>`).join("");
+      box.querySelectorAll("[data-file]").forEach(a => a.addEventListener("click", async e => {
+        e.preventDefault();
+        const note = box.querySelector("[data-packmsg]");
+        note.hidden = true;
+        const { data: link, error } = await sb.storage.from("packs").createSignedUrl(a.dataset.file, 120, { download: true });
+        if (error || !link) { say(note, "That pack couldn't be downloaded. Try again, or email info@mathstutor.co.uk.", "error"); note.scrollIntoView({ behavior: "smooth", block: "center" }); return; }
+        location.assign(link.signedUrl);
+      }));
       box.querySelector("[data-filter]").addEventListener("input", e => {
         const q = e.target.value.trim().toLowerCase();
         box.querySelectorAll("li[data-topic]").forEach(li => { li.hidden = q && !li.dataset.topic.includes(q); });

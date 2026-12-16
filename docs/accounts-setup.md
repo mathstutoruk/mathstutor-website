@@ -12,3 +12,9 @@ The Register, Log in and My account pages run in **preview mode** until these st
 
 What is stored: name, email, account type, chosen course, and which students a parent has linked.
 Passwords are handled by Supabase and never stored in this website.
+
+## Question packs for paying students
+
+1. In **SQL Editor**, run the whole of `docs/paid-access.sql`.
+2. In **Storage > packs** (private), upload every locked `-questions.pdf` and `-answers.pdf`, with no folders.
+3. To give a student access, add a row to **Table Editor > class_access**: their email, their class, and (optional) the last paid day.
