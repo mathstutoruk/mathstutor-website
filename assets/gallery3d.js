@@ -48,7 +48,8 @@
       degPerPx = step / (w * 0.85);                 // drag one photo-width ≈ one photo
     };
 
-    let rot = Math.floor((n - 1) / 2) * step;      // start on the middle photo
+    const first = slides.findIndex(f => f.hasAttribute('data-start'));
+    let rot = (first >= 0 ? first : Math.floor((n - 1) / 2)) * step;   // start on the marked photo, else the middle one
     let vel = 0, target = null, dragging = false, running = false, last = 0, front = -1;
 
     const render = () => {
