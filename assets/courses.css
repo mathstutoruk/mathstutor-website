@@ -107,3 +107,12 @@
 
 /* Active jump tab while scrolling */
 .c-tabs a.active{background:var(--gold);border-color:var(--gold);color:var(--deep)}
+
+/* Full classes */
+.c-card.full .c-main{display:flex;flex-direction:column;flex:1;text-decoration:none;color:inherit}
+.c-card.full .c-body{position:relative}
+.c-full{position:absolute;top:-15px;right:22px;background:#c62828;color:#fff;font-weight:800;font-size:13px;letter-spacing:.1em;text-transform:uppercase;padding:6px 14px;border-radius:8px;box-shadow:0 6px 14px -6px rgba(198,40,40,.6)}
+.c-foot{padding:0 22px 22px}
+.c-foot .go{display:flex;align-items:center;justify-content:center;height:48px;padding:0 16px;line-height:1;text-align:center;border-radius:12px;background:#fff;border:2px solid var(--navy);color:var(--navy);font-weight:800;text-decoration:none;transition:background .15s,color .15s}
+.c-foot .go:hover{background:var(--navy);color:#fff}
+.cp-full{display:table;background:#c62828;color:#fff;font-weight:800;font-size:13px;letter-spacing:.1em;text-transform:uppercase;padding:6px 12px;border-radius:8px;margin-bottom:14px}

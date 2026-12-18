@@ -104,6 +104,12 @@
                     "a-level-maths": "A-Level Mathematics", "a-level-further-maths": "Further Mathematics"};
   if (subjects[q.get("subject")]) document.getElementById("tuitionSubject").value = subjects[q.get("subject")];
   if (q.get("format") === "group") document.getElementById("tuitionFormat").value = "Group classes";
+  const wl = {"year-12": "Year 12 A-level Further Maths", "year-13": "Year 13 A-level Further Maths"}[q.get("waitlist")];
+  if (wl) {
+    document.getElementById("message").value = "Please add me to the waiting list for " + wl + ".";
+    const subj = document.querySelector('input[name="_subject"]');
+    if (subj) subj.value = "Waiting list: " + wl;
+  }
   if (q.get("format") === "one-to-one") document.getElementById("tuitionFormat").value = "One-to-one";
 }
 </script>
