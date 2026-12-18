@@ -19,6 +19,9 @@
   box-shadow:0 26px 50px -28px rgba(11,31,75,.6);pointer-events:none;-webkit-user-drag:none
 }
 .page .ring.wide img{aspect-ratio:4/3!important}
+/* Tall photo in the wide History gallery (Bletchley Park): portrait card, same height as the others */
+.page .ring.wide figure:has(.tall-photo){width:calc(var(--slide)*.5625)}
+.page .ring.wide img.tall-photo{aspect-ratio:3/4!important}
 .page .ring figure:has(.brussels-photo){width:calc(var(--slide)*.8)}
 .page .ring img.brussels-photo{aspect-ratio:3/5!important;object-position:50% 0}
 /* Landscape photos where the view matters (Athens, Venice): wider card, centred in the row */
