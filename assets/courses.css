@@ -116,3 +116,12 @@
 .c-foot .go{display:flex;align-items:center;justify-content:center;height:48px;padding:0 16px;line-height:1;text-align:center;border-radius:12px;background:#fff;border:2px solid var(--navy);color:var(--navy);font-weight:800;text-decoration:none;transition:background .15s,color .15s}
 .c-foot .go:hover{background:var(--navy);color:#fff}
 .cp-full{display:table;background:#c62828;color:#fff;font-weight:800;font-size:13px;letter-spacing:.1em;text-transform:uppercase;padding:6px 12px;border-radius:8px;margin-bottom:14px}
+
+/* Price summary */
+.c-prices{list-style:none;padding:0;margin:26px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-width:900px}
+.c-prices li{background:#fff;border:1px solid rgba(11,31,75,.12);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:2px}
+.c-prices .pn{font-weight:700;color:var(--navy);font-size:15px}
+.c-prices .pp{font-weight:800;color:var(--navy);font-size:26px;line-height:1.15}
+.c-prices .pb{color:var(--muted);font-size:13px}
+.c-prices .pf{color:var(--navy);font-size:13px;font-weight:600;margin-top:4px}
+@media (max-width:760px){.c-prices{grid-template-columns:repeat(2,minmax(0,1fr))}}
