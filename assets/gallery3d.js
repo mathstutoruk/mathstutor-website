@@ -41,10 +41,14 @@
     ring.append(prev, next, dots);
 
     const step = 360 / n;
-    let w = 0, R = 0, degPerPx = 0;
+    let w = 0, radii = [], degPerPx = 0;
     const measure = () => {
       w = slides[0].offsetWidth || 300;
-      R = (w * 0.62) / Math.tan(Math.PI / n);      // radius of the drum
+      // Neighbouring photos cut through each other if both reach past the line where their planes
+      // meet, so widen the drum around any wide pair (e.g. Athens and Venice), and only there
+      const half = slides.map(s => s.offsetWidth / 2);
+      const pair = half.map((h, i) => Math.max(w * 0.62, Math.min(h, half[(i + 1) % n]) + 10));   // photo i and the next
+      radii = pair.map((_, i) => Math.max(...[-2, -1, 0, 1].map(k => pair[(i + k + n) % n])) / Math.tan(Math.PI / n));
       degPerPx = step / (w * 0.85);                 // drag one photo-width ≈ one photo
     };
 
@@ -53,6 +57,8 @@
     let vel = 0, target = null, dragging = false, running = false, last = 0, front = -1;
 
     const render = () => {
+      const pos = (((rot / step) % n) + n) % n, lo = Math.floor(pos) % n;
+      const R = radii[lo] + (radii[(lo + 1) % n] - radii[lo]) * (pos - Math.floor(pos));   // drum radius here
       slides.forEach((s, i) => {
         const a = wrap180(i * step - rot);
         const r = a * Math.PI / 180;
