@@ -127,7 +127,8 @@
         <g font-size="13" fill="#4d6870" font-family="Plus Jakarta Sans, Arial, sans-serif"><text id="l40" text-anchor="middle">40 m</text><text id="l60" text-anchor="middle">60 m</text><text id="l18" text-anchor="end">18 m</text></g>
         <path id="arc" fill="none" stroke="#1cb5e0" stroke-width="2"/>
       </svg></div>
-      <div class="ctrl"><label for="angle">Launch angle</label><input type="range" id="angle" min="20" max="75" value="50"><output id="ao" for="angle">50°</output></div>
+      <div class="ctrl"><label for="angle">Launch angle</label><input type="range" id="angle" min="21" max="68" value="50"><output id="ao" for="angle">50°</output></div>
+      <style>.work .chk span{white-space:nowrap}.work .mark svg{flex:none}@media(max-width:480px){.work .chk{font-size:clamp(11.5px,3.55vw,15px);gap:6px}}</style>
       <div class="work" aria-live="polite">
         <div class="eq">y = x tan θ − 9.8x² ⁄ (2 · 30² cos² θ)</div>
         <div class="chk"><span>At 40 m, height = <b id="y40"></b> m</span><span class="mark" id="m40"></span></div>
@@ -341,10 +342,10 @@
   const st=$('stand');st.setAttribute('x',px(X1));st.setAttribute('y',py(H));st.setAttribute('width',(X2-X1)*sx);st.setAttribute('height',H*sy);
   [['l40',px(X1),266],['l60',px(X2),266],['l18',px(X1)-8,py(H)+5]].forEach(([id,x,y])=>{$(id).setAttribute('x',x);$(id).setAttribute('y',y)});
   const tick='<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M2.5 8.5l3.5 3.5 7.5-8"/></svg>',cross='<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg>';
-  const mark=(el,dot,x,y)=>{const ok=y>H;el.className='mark '+(ok?'ok':'no');el.innerHTML=ok?tick+'Clears by '+(y-H).toFixed(1)+' m':cross+'Hits the stand';dot.setAttribute('cx',px(x));dot.setAttribute('cy',py(Math.max(0,y)));dot.setAttribute('fill',ok?'#1f8a5b':'#c23b30')};
+  const mark=(el,dot,x,y)=>{const ok=y>H;el.className='mark '+(ok?'ok':'no');el.innerHTML=ok?tick+'Clears by '+(y-H).toFixed(2)+' m':cross+'Hits the stand';dot.setAttribute('cx',px(x));dot.setAttribute('cy',py(Math.max(0,y)));dot.setAttribute('fill',ok?'#1f8a5b':'#c23b30')};
   const up=()=>{const d=+$('angle').value,t=d*Math.PI/180,R=U*U*Math.sin(2*t)/G,pts=[];$('ao').textContent=d+'°';
     for(let i=0;i<=80;i++){const x=R*i/80;pts.push(px(x).toFixed(1)+','+py(Math.max(0,yAt(x,t))).toFixed(1))}
-    $('path').setAttribute('d','M'+pts.join(' L'));const a=yAt(X1,t),c=yAt(X2,t);$('y40').textContent=a.toFixed(1);$('y60').textContent=c.toFixed(1);
+    $('path').setAttribute('d','M'+pts.join(' L'));const a=yAt(X1,t),c=yAt(X2,t);$('y40').textContent=a.toFixed(2);$('y60').textContent=c.toFixed(2);
     mark($('m40'),$('p1'),X1,a);mark($('m60'),$('p2'),X2,c);const r=34;$('arc').setAttribute('d',`M${ox+r},${oy} A${r},${r} 0 0 0 ${(ox+r*Math.cos(t)).toFixed(1)},${(oy-r*Math.sin(t)).toFixed(1)}`)};
   $('angle').addEventListener('input',up);up();
 }
